@@ -132,8 +132,10 @@ class Settings(BaseModel):
     search_budget_per_tick: int = 60
 
     # Sending behaviour
-    send_weekdays: tuple[int, ...] = (0, 1, 2, 3)  # Mon–Thu, recipient-local
-    send_windows: tuple[tuple[int, int], ...] = ((9 * 60 + 30, 11 * 60 + 30), (14 * 60, 16 * 60))
+    # Mon–Fri, 09:00–18:30 recipient-local. GitHub fires scheduled runs only a few times a day at
+    # unpredictable times, so narrow windows were missed for days at a stretch.
+    send_weekdays: tuple[int, ...] = (0, 1, 2, 3, 4)
+    send_windows: tuple[tuple[int, int], ...] = ((9 * 60, 18 * 60 + 30),)
     min_send_delay_s: int = 60
     max_send_delay_s: int = 300
     followup_gaps_days: tuple[int, ...] = (7, 7)
