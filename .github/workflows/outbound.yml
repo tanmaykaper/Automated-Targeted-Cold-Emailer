@@ -21,7 +21,11 @@ on:
   schedule:
     # Hourly on weekdays at :23 — off the congested top of the hour. Covers India mornings (04:00 UTC)
     # through US afternoons. Most ticks find nothing due and commit nothing.
+    # GitHub drops most scheduled runs under load; several offsets raise the odds one lands in a send window.
     - cron: "23 * * * 1-5"
+    - cron: "53 * * * 1-5"
+    - cron: "8 3-13 * * 1-5"
+    - cron: "38 3-13 * * 1-5"
   push:
     branches: [main]
     paths: ["inputs/**.csv"]          # drop a CSV into inputs/ and push → ingested within minutes
