@@ -498,6 +498,61 @@ QA: PASS after 2 attempt(s)
 
 ---
 
+### Wayne Canapp — Vice President of Restaurant Operations, Phillips Seafood Restaurants
+`ld_e7ae94664198` · state **APPROVED** · email `wcanapp@phillipsfoods.com` **VERIFIED** (95, via smtp)
+**Score 88/100 → Tier A** — title_fit 30/30 · company_fit 24/25 · deliverability 20/20 · signal 8/15 · hook_quality 6/10
+> 88/100 → Tier A. Strongest: title_fit (title matches tier A ('president'); relevant function ('operations')). Weakest: signal (growth signal (funding/hiring/expansion/launch)).
+
+**Hook confidence:** medium — company-level signal (launch: F2); no person-specific hook
+**Company:** Phillips Seafood Restaurants, part of Phillips Foods, offers seafood dining and has recently expanded into grocery items.
+**Role scope:** As Vice President of Restaurant Operations, Wayne Canapp likely oversees daily operations, expansion initiatives, and quality standards across the chain.
+
+**Verified facts**
+- F1 [person/role] General Manager Wayne Canapp, V.P. of Restaurant &am — [source](https://www.phillipsfoods.com/wp-content/uploads/2019/08/GMjobdescription0819.pdf)
+- F2 [company/launch] Phillips Seafood Restaurants has launched new grocery items. — [source](https://phillipsseafood.com/press/phillips-launches-new-grocery-items/)
+- F3 [company/expansion] Phillips Announces Plans for Move to Power Plant — [source](https://www.cordish.com/News/Articles/Phillips-Announces-Plans-for-Move-to-Power-Plant)
+- F4 [company/business] Phillips Foods, Inc. — [source](https://www.company-histories.com/Phillips-Foods-Inc-Company-History.html)
+
+**Angles**
+- Wayne might be looking to refine pricing and competitive positioning for the new grocery line to maximize margins. (facts: F2; proof: yokohama_pricing)
+- He could need strategic and data analytics support to manage the transition and operational efficiencies associated with the planned move to a power plant. (facts: F3; proof: kpmg_sap_fabric)
+
+**Email 1** (83 words) — subject: `phillips seafood grocery line`
+```text
+Hi Wayne,
+
+Phillips Seafood Restaurants launched a new line of grocery items.
+
+I am a final-year economics student at NMIMS Mumbai. During my data analyst internship at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+
+I am looking for a remote analytics or strategy internship alongside my studies. Would you be open to a short chat about whether I could support your team's initiatives, or is someone else better placed to ask?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (47 words) — subject: `Re: phillips seafood grocery line`
+```text
+Hi Wayne,
+
+At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process. If your team handles operational datasets across locations, I could bring similar technical support. Would it be useful if I sent over a one-page CV?
+
+Tanmay
+```
+
+**Follow-up 2** (34 words) — subject: `Re: phillips seafood grocery line`
+```text
+Hi Wayne,
+
+If this isn't a good fit right now, no worries—I won't keep emailing. If someone else on your team handles analytics or research interns, could you point me in their direction?
+
+Tanmay
+```
+QA: PASS after 2 attempt(s)
+
+---
+
 ### Sridhar Viswanathan — Assistant Vice President, Big Data Analytics
 `ld_027eefba8c57` · state **NEEDS_REVIEW** · email `sridhar.viswanathan@ibm.com` **CATCH_ALL** (80, via catch_all)
 **Score 76/100 → Tier B** — title_fit 30/30 · company_fit 19/25 · deliverability 13/20 · signal 4/15 · hook_quality 10/10
