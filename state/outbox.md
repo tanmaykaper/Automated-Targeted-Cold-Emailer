@@ -3,60 +3,6 @@
 Approved drafts waiting for their send window, plus drafts that need a human look.
 Edit `state/suppression.txt` to block an address; set a lead's state in `state/leads.jsonl` to skip it.
 
-### Hemant Jhajhria — Head of Consulting, KPMG
-`ld_0250171f2995` · state **APPROVED** · email `hemantj@kpmg.com` **VERIFIED** (95, via smtp)
-**Score 94/100 → Tier A** — title_fit 27/30 · company_fit 25/25 · deliverability 20/20 · signal 12/15 · hook_quality 10/10
-> 94/100 → Tier A. Strongest: company_fit (Management Consulting; tier1 company). Weakest: signal (growth signal (funding/hiring/expansion/launch); India (priority geography)).
-
-**Hook confidence:** high — person-level hook found (talk: F2)
-**Company:** KPMG is a global professional services firm that recently announced a Client Technology & Innovation Group and AI-native platforms, positioning itself at the forefront of AI‑enabled consulting.
-**Role scope:** Likely oversees consulting strategy, guiding clients on AI adoption and technology integration.
-
-**Verified facts**
-- F1 [person/role] KPMG in India names Hemant Jhajhria as Head of Consulting — [source](https://timesofindia.indiatimes.com/business/india-business/kpmg-in-india-names-hemant-jhajhria-as-head-of-consulting/articleshow/115012371.cms)
-- F2 [person/talk] Hemant Jhajhria of KPMG talks about how AI will affect the banking sector — [source](https://www.youtube.com/watch?v=rhE_8MfobQM)
-- F3 [company/launch] KPMG announces Client Technology & Innovation Group to build AI-native businesses — [source](https://kpmg.com/us/en/media/news/kpmg-announces-client-technology-innovation-group.html)
-- F4 [company/launch] KPMG launches AI-native audit platform in the US — [source](https://www.internationalaccountingbulletin.com/news/kpmg-launches-ai-enabled-audit-platform-in-the-us/)
-- F5 [company/launch] KPMG Launches KPMG Vultron, Providing Clients with Frontier AI ... — [source](https://kpmg.com/us/en/media/news/kpmg-launches-kpmg-vultron.html)
-
-**Angles**
-- Your experience building an automated Python ETL pipeline for Sony aligns with KPMG’s new AI‑native initiatives and the demand for data‑driven consulting solutions. (facts: F3, F4, F5; proof: kpmg_sony_etl)
-- Your work mapping SAP integration to Microsoft Data Fabric demonstrates the technical expertise KPMG seeks to accelerate client digital transformation. (facts: F3, F5; proof: kpmg_sap_fabric)
-
-**Email 1** (91 words) — subject: `banking ai, sony etl work`
-```text
-Hi Hemant,
-
-I noticed your talk on how AI will affect the banking sector. I'm a final-year economics student at NMIMS and currently a consulting intern in KPMG's Technology & Data Analytics team in Mumbai. In my work here, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
-
-As I prepare to graduate, I'm looking for a part-time or remote strategy or analytics internship alongside my final year. Would you be open to a short chat about how your team takes on interns?
-
-Best,
-Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
-```
-
-**Follow-up 1** (55 words) — subject: `Re: banking ai, sony etl work`
-```text
-Hi Hemant,
-
-In another project at KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation. I'm keen to bring this technical execution to strategy and consulting assignments. Would it be worth a conversation, or is there someone else on your team better placed to speak with?
-
-Tanmay
-```
-
-**Follow-up 2** (35 words) — subject: `Re: banking ai, sony etl work`
-```text
-Hi Hemant,
-
-If this isn't a fit right now, no worries at all — I won't keep emailing. If there's someone else on the consulting team I should reach out to instead, please let me know.
-
-Tanmay
-```
-QA: PASS after 1 attempt(s)
-
----
-
 ### Moka Bhikshalu — Chief Data Officer, Business Transformation
 `ld_0c6feff7d25e` · state **APPROVED** · email `mbhikshalu@thehackettgroup.com` **CATCH_ALL** (80, via catch_all)
 **Score 68/100 → Tier B** — title_fit 30/30 · company_fit 19/25 · deliverability 13/20 · signal 4/15 · hook_quality 2/10
@@ -219,57 +165,58 @@ QA: PASS after 1 attempt(s)
 
 ---
 
-### Shivang Mahadevia — Head Of Strategy, Tata Chemicals
-`ld_156c4132255f` · state **APPROVED** · email `smahadevia@tatachemicals.com` **VERIFIED** (95, via smtp)
-**Score 90/100 → Tier A** — title_fit 27/30 · company_fit 25/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
-> 90/100 → Tier A. Strongest: company_fit (Management Consulting; tier1 company). Weakest: hook_quality (company-level signal (launch: F1); no person-specific hook).
+### Manjunath Revanna — Engagement Manager, Capgemini, Capgemini
+`ld_1d1af89ba3cb` · state **APPROVED** · email `manjunath.r@capgemini.com` **VERIFIED** (95, via smtp)
+**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
+> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (expansion: F1); no person-specific hook).
 
-**Hook confidence:** medium — company-level signal (launch: F1); no person-specific hook
-**Company:** Tata Chemicals is a global science-led company focused on sustainability-led, application-focused businesses while maintaining its core leadership in Soda Ash production. The company operates 17 manufacturing plants across four continents and is actively expanding its footprint through new facilities and digital transformation initiatives.
-**Role scope:** As Head of Strategy, Shivang Mahadevia likely leads long-term business planning, evaluates market expansion opportunities, and oversees the strategic integration of new digital tools and manufacturing investments.
+**Hook confidence:** medium — company-level signal (expansion: F1); no person-specific hook
+**Company:** Capgemini is a global consulting and technology services firm focused on digital transformation and AI‑powered business solutions, partnering with leaders like Telia Sweden and Google Cloud to accelerate AI adoption.
+**Role scope:** As an Engagement Manager, he likely owns client engagement delivery, steering project teams, and ensuring consulting engagements deliver measurable business outcomes.
 
 **Verified facts**
-- F1 [company/launch] Tata Chemicals Launches ChemForce™ to Accelerate ... — [source](https://www.tatachemicals.com/media/newsroom/press-releases/tata-chemicals-launches-chemforce-to-accelerate-customer-engagement-in-collaboration-with-salesforce)
-- F2 [company/launch] Tata Chemicals to Invest ₹515 Crore in New IVSD Manufacturing Facility ... — [source](https://www.tatachemicals.com/media/newsroom/press-releases/tata-chemicals-to-invest-515-crore-in-new-ivsd-manufacturing-facility-in-tamilnadu)
-- F3 [company/launch] Mithapur plant launches Suraksha Gurukul safety training centre. — [source](https://www.tatachemicals.com/)
-- F4 [company/other] World #3 in Soda Ash production — [source](https://tatachemicals.com/)
-- F5 [company/initiative] towards sustainability-led, application-focused businesses while maintaining strength in its core capabilities. — [source](https://tatachemicals.com/about)
-- F6 [company/other] Developed and scaled bio‑based surfactant manufacturing tech, achieving solvent‑free process. — [source](https://tatachemicals.com/)
-- F7 [company/other] Tata Chemicals operates 4 continents, 17 manufacturing plants, 3 R&D centers, and holds 180 patents. — [source](https://tatachemicals.com/about)
+- F1 [company/expansion] Capgemini expands partnership with Telia Sweden to accelerate AI-powered business transformation. — [source](https://www.capgemini.com/news/press-releases/capgemini-expands-partnership-with-telia-sweden-to-accelerate-ai-powered-business-transformation/)
+- F2 [company/expansion] Capgemini expands strategic partnership with Google Cloud to revolutionize customer experiences across industries with agentic AI. — [source](https://www.googlecloudpresscorner.com/2025-04-09-Capgemini-expands-strategic-partnership-with-Google-Cloud-to-revolutionize-customer-experiences-across-industries-with-agentic-AI)
+- F3 [company/launch] Capgemini launches its thirteenth Employee Share Ownership Plan. — [source](https://investors.capgemini.com/en/publication/capgemini-launches-its-thirteenth-employee-share-ownership-plan/)
+- F4 [company/initiative] Verkor and Capgemini develop a blueprint for digital solutions that support the low-carbon battery gigafactory in Dunkirk. — [source](https://capgemini.com/)
+- F5 [company/article] Discover how cloud is powering the next era of agentic AI in financial services. — [source](https://capgemini.com/)
+- F6 [company/expansion] Capgemini Expands to BullStreet. — [source](https://bullstreetsc.com/capgemini-expands-to-bullstreet/)
 
 **Angles**
-- With Tata Chemicals investing ₹515 crore in new manufacturing facilities and scaling high-tech production processes, they likely require analytical support to evaluate market positioning and pricing structures for these new units. (facts: F2, F6; proof: yokohama_pricing)
-- As the company accelerates customer engagement through the new ChemForce platform, Shivang may benefit from a student with proven experience in streamlining data architecture and automating C-suite reporting pipelines. (facts: F1; proof: kpmg_sac_dashboards)
+- Capgemini's recent expansion of its partnership with Google Cloud to deliver agentic AI experiences highlights a growing focus on AI‑driven consulting. An intern skilled in integrating SAP with Microsoft Data Fabric can contribute to these projects, bringing hands‑on data‑analytics expertise. (facts: F2; proof: kpmg_sap_fabric)
+- The launch of Capgemini's thirteenth Employee Share Ownership Plan signals continued growth and an emphasis on employee development. A part‑time or remote internship offers the flexibility to support strategy and pricing initiatives while gaining exposure to Capgemini’s consulting practice. (facts: F3; proof: yokohama_pricing)
 
-**Email 1** (80 words) — subject: `tata chemicals ivsd investment`
+**Email 1** (90 words) — subject: `capgemini google cloud, sap fabric`
 ```text
-Hi Shivang,
+Hi Manjunath,
 
-Tata Chemicals recently committed ₹515 crore toward a new IVSD manufacturing facility.
+Capgemini recently expanded its strategic partnership with Google Cloud to build agentic AI solutions for customer experiences.
 
-I'm a final-year economics student at NMIMS writing to see if your strategy team takes on part-time intern support. During my internship at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+I'm a final-year economics student at NMIMS Mumbai, currently interning in KPMG's Technology & Data Analytics team. At KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
 
-Would it be worth a short conversation to see if my background in pricing and portfolio analysis could help with your upcoming expansion plans?
+I'm looking for a remote or part-time internship in consulting or data analytics alongside my final year. Would it be worth a brief conversation, or is there someone else on your team better placed to ask?
 
 Best,
 Tanmay Kaper
 BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
 ```
 
-**Follow-up 1** (47 words) — subject: `Re: tata chemicals ivsd investment`
+**Follow-up 1** (39 words) — subject: `Re: capgemini google cloud, sap fabric`
 ```text
-Hi Shivang,
+Hi Manjunath,
 
-At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process. As Tata Chemicals launches platforms like ChemForce alongside plant expansions, automated data pipelines can support strategy reporting. Would you be open to a quick chat?
+Another brief example of my work at KPMG: I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+Would it be useful if I sent over a one-page CV?
 
 Tanmay
 ```
 
-**Follow-up 2** (37 words) — subject: `Re: tata chemicals ivsd investment`
+**Follow-up 2** (36 words) — subject: `Re: capgemini google cloud, sap fabric`
 ```text
-Hi Shivang,
+Hi Manjunath,
 
-If this isn't a fit right now, no worries — I won't keep emailing. If someone else on your strategy team is better placed to talk about intern roles, could you point me in their direction?
+If your team isn't looking for part-time intern support right now, no worries — I won't keep emailing. If there is someone else at Capgemini better placed to speak with, I'd appreciate a quick pointer.
 
 Tanmay
 ```
@@ -388,6 +335,61 @@ QA: PASS after 1 attempt(s)
 
 ---
 
+### Pedro Brito de Sá — Head of Analytics, Sage
+`ld_5018b4e3d2ce` · state **APPROVED** · email `deb@sage.com` **CATCH_ALL** (75, via catch_all)
+**Score 72/100 → Tier B** — title_fit 27/30 · company_fit 19/25 · deliverability 12/20 · signal 8/15 · hook_quality 6/10
+> 72/100 → Tier B. Strongest: title_fit (title matches tier B ('head of'); relevant function ('analytics')). Weakest: signal (growth signal (funding/hiring/expansion/launch)).
+
+**Hook confidence:** medium — company-level signal (launch: F1); no person-specific hook
+**Company:** Sage provides integrated cloud-based software solutions for HR, payroll, and financial management for mid-market businesses. The company is currently scaling its platform through strategic partnerships and the integration of new AI-driven tools.
+**Role scope:** As Head of Analytics, Pedro likely owns the data strategy, architecture, and reporting infrastructure that supports Sage's product-wide AI and automation initiatives.
+
+**Verified facts**
+- F1 [company/launch] Sage launched Sage HCM, a solution designed to integrate HR, payroll, and finance processes for mid-market businesses. — [source](https://www.sage.com/en-us/news/press-releases/2026/04/sage-launches-sage-hcm-to-connect-hr-payroll-and-finance/)
+- F2 [company/expansion] Sage is expanding its Developer Platform by incorporating new AI tools and updated commercial models. — [source](https://blog.insightfulaccountant.com/sage-expands-developer-platform-with-ai-tools-and-commercial-models)
+- F3 [company/expansion] Sage is expanding its partnership with AWS to facilitate the development of financial AI agents. — [source](https://www.channelinsider.com/ai/sage-aws-financial-ai-agents-partners/)
+- F4 [company/launch] Sage updated its Sage Intacct solution to include new AI agents focused on financial intelligence and streamlined data imports. — [source](https://www.accountingtoday.com/list/tech-news-sage-announces-new-automation-for-receivables-ap-purchasing-analytics)
+
+**Angles**
+- With Sage aggressively launching new AI agents and expanding its developer platform, there is likely a high demand for talent capable of managing complex data pipelines and architecture integration to support these high-priority financial intelligence tools. (facts: F3, F4; proof: kpmg_sap_fabric)
+- Given your experience building automated ETL pipelines and C-suite analytics dashboards, you can help the analytics team streamline the data processing needed to support Sage's recent expansion into unified HR, payroll, and finance reporting. (facts: F1; proof: kpmg_sony_etl)
+
+**Email 1** (81 words) — subject: `sage intacct data pipelines`
+```text
+Hi Pedro,
+
+Sage recently updated Sage Intacct to include financial AI agents and streamlined data imports.
+
+I'm a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+I'm looking for a remote part-time data analytics internship alongside my final year. Is it worth a quick conversation, or is there someone on your team better placed to ask?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (49 words) — subject: `Re: sage intacct data pipelines`
+```text
+Hi Pedro,
+
+Sage is also expanding its AWS partnership to build financial AI agents. At KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation. Would it be useful to see if my background fits any upcoming projects on your team?
+
+Tanmay
+```
+
+**Follow-up 2** (40 words) — subject: `Re: sage intacct data pipelines`
+```text
+Hi Pedro,
+
+If a remote intern isn't a fit for your team right now, no worries at all — I won't keep emailing. If there is someone else at Sage I should get in touch with instead, please let me know.
+
+Tanmay
+```
+QA: PASS after 1 attempt(s)
+
+---
+
 ### Amit Kapur — Vice President, AI, Data and Analytics
 `ld_512710f267b6` · state **APPROVED** · email `amit.kapur@nttdata.com` **CATCH_ALL** (82, via catch_all)
 **Score 68/100 → Tier B** — title_fit 30/30 · company_fit 19/25 · deliverability 13/20 · signal 4/15 · hook_quality 2/10
@@ -433,6 +435,172 @@ Tanmay
 Hi Amit,
 
 If this isn't a fit right now, no worries at all — I won't keep emailing. If there's anyone else on your analytics team who handles intern recruitment, I'd appreciate you pointing me in their direction.
+
+Tanmay
+```
+QA: PASS after 1 attempt(s)
+
+---
+
+### Rudra Dalmia — Founder, Turgon AI
+`ld_55518659d024` · state **APPROVED** · email `dalmia@turgon.ai` **CATCH_ALL** (75, via catch_all)
+**Score 80/100 → Tier A** — title_fit 30/30 · company_fit 24/25 · deliverability 12/20 · signal 8/15 · hook_quality 6/10
+> 80/100 → Tier A. Strongest: title_fit (title matches tier A ('founder')). Weakest: signal (growth signal (funding/hiring/expansion/launch)).
+
+**Hook confidence:** medium — company-level signal (launch: F2); no person-specific hook
+**Company:** Turgon AI is an AI-native platform that accelerates enterprise data modernization by transforming legacy data into AI-ready infrastructure. The company is actively executing a strategic growth roadmap through 2027.
+**Role scope:** As a Co-Founder and CRO, Rudra likely oversees the firm's commercial growth, strategic partnerships, and the execution of their 2026–2027 regional expansion vision.
+
+**Verified facts**
+- F1 [company/business] Turgon is an AI-native data modernization platform that transforms legacy, fragmented enterprise data into AI-ready infrastructure in weeks. — [source](https://turgon.ai/)
+- F2 [company/launch] DynPro and Turgon AI announced a strategic partnership to transform enterprise IT modernization using an AI-native platform. — [source](https://www.prnewswire.com/news-releases/dynpro-and-turgon-ai-announce-strategic-partnership-to-transform-enterprise-it-modernization-with-ai-native-platform--solutions-302692253.html)
+- F3 [person/role] Rudra Dalmia is the CRO and Co-Founder of Turgon AI, focused on preparing enterprises for AI adoption. — [source](https://www.youtube.com/watch?v=xnVziBmSEaY)
+- F4 [company/initiative] Turgon AI established its regional vision and growth strategy for 2026–2027. — [source](https://www.linkedin.com/posts/turgon-ai_turgonai-datainfrastructure-enterpriseai-activity-7525799725720031232-MWct)
+- F5 [person/other] Rudra Dalmia is a Managing Partner at Green Frontier Capital with over 22 years of experience in Fintech, Digital Payments, and eCommerce. — [source](https://www.greenfrontiercapital.com/rudra-dalmia)
+
+**Angles**
+- With Turgon AI focused on enterprise data modernization, your direct experience mapping SAP environments to Microsoft Data Fabric would provide immediate, high-leverage technical support for their core product delivery. (facts: F1, F3, F4; proof: kpmg_sap_fabric)
+- Given Rudra’s dual background in fintech and venture capital, your experience evaluating startups and conducting pricing gap analysis for strategy teams aligns with his perspective on scaling Turgon AI during its critical 2026–2027 growth phase. (facts: F4, F5; proof: thinqbator_vc)
+
+**Email 1** (86 words) — subject: `turgon AI data modernization`
+```text
+Hi Rudra,
+
+I noticed Turgon AI recently partnered with DynPro to transform enterprise IT modernization.
+
+I am a final-year economics student at NMIMS Mumbai. During my internship in KPMG's technology and data analytics team, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
+
+Given Turgon AI's focus on building AI-ready infrastructure, I am looking for a remote internship in data analytics or strategy. Would you be open to a brief conversation to see if there is a fit?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (51 words) — subject: `Re: turgon AI data modernization`
+```text
+Hi Rudra,
+
+With Turgon AI executing its 2026–2027 growth strategy, data pipeline work might be expanding. At KPMG, I also built an automated Python ETL pipeline for Sony Entertainment's raw viewership data. Would it be worth a brief conversation to see if your team has room for a remote intern?
+
+Tanmay
+```
+
+**Follow-up 2** (34 words) — subject: `Re: turgon AI data modernization`
+```text
+Hi Rudra,
+
+If this isn't a fit right now, no worries — I won't keep emailing. If there is someone else on your team who handles internship hiring, could you point me in their direction?
+
+Tanmay
+```
+QA: PASS after 1 attempt(s)
+
+---
+
+### Felicity Browning — Head Of Analytics, 2CV
+`ld_8a0669d3b6fe` · state **APPROVED** · email `felicity.browning@2cv.com` **VERIFIED** (95, via smtp)
+**Score 76/100 → Tier B** — title_fit 27/30 · company_fit 19/25 · deliverability 20/20 · signal 0/15 · hook_quality 10/10
+> 76/100 → Tier B. Strongest: deliverability (verified via smtp). Weakest: signal (no signals found).
+
+**Hook confidence:** high — person-level hook found (talk: F2)
+**Company:** 2CV is a research agency that helps clients make informed business decisions by providing actionable consumer insights. They focus on delivering clarity to support critical decision-making processes.
+**Role scope:** As Head of Analytics, Felicity likely oversees the methodologies and data strategy used to translate raw consumer data into strategic recommendations for high-stakes business challenges.
+
+**Verified facts**
+- F1 [company/business] At 2CV, we don't just answer questions, we help you make the decisions that matter. — [source](https://www.2cv.com/)
+- F2 [person/talk] Felicity Browning, Director at 2CV, discusses the role of consumer insight for FMCG innovation. — [source](https://www.2cv.com/consumer-insight/)
+- F3 [person/article] Felicity Browning shares insights on the role of customer insight in innovation. — [source](https://www.linkedin.com/posts/the-value-engineers_innovation-consumerinsights-fmcg-activity-7460583926894321664-qZdt)
+
+**Angles**
+- Given your focus on the role of consumer insight in driving FMCG innovation, my experience analysing competitive pricing and market structure for global clients could assist in bolstering your team's research output. (facts: F2, F3; proof: yokohama_pricing)
+- I have a proven track record of optimising data pipelines and C-suite reporting infrastructure at KPMG; I would be keen to apply these technical skills to help 2CV streamline its analytical decision-making services. (facts: F1; proof: kpmg_sac_dashboards)
+
+**Email 1** (88 words) — subject: `2CV consumer insights`
+```text
+Hi Felicity,
+
+I noticed your discussion on the role of consumer insight in driving FMCG innovation at 2CV.
+
+I am a final-year economics student at NMIMS Mumbai looking for a remote or part-time analytics internship. As a data analyst intern at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+
+Would you be open to a short conversation to see if my background might be useful for 2CV's analytics projects, or should I send over a one-page CV?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (52 words) — subject: `Re: 2CV consumer insights`
+```text
+Hi Felicity,
+
+At KPMG, I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive, and owned the CEO dashboard data feeds. If 2CV is refining how consumer metrics are presented to leadership, I could assist with dashboard buildouts. Would it be worth a quick discussion?
+
+Tanmay
+```
+
+**Follow-up 2** (39 words) — subject: `Re: 2CV consumer insights`
+```text
+Hi Felicity,
+
+If a remote analytics intern isn't a fit right now, no worries at all — I won't keep emailing. If there is someone else on the insights team I should reach out to instead, please let me know.
+
+Tanmay
+```
+QA: PASS after 1 attempt(s)
+
+---
+
+### Jayesh Kumar — Client Engagement Manager, Infosys
+`ld_ac7823d06616` · state **APPROVED** · email `kumar.j@infosys.com` **CATCH_ALL** (75, via catch_all)
+**Score 79/100 → Tier B** — title_fit 24/30 · company_fit 25/25 · deliverability 12/20 · signal 12/15 · hook_quality 6/10
+> 79/100 → Tier B. Strongest: company_fit (Fintech Startups; tier1 company). Weakest: deliverability (catch-all domain, confidence 75).
+
+**Hook confidence:** medium — company-level signal (initiative: F1); no person-specific hook
+**Company:** Infosys is a global leader in next-generation digital services and consulting that recently launched over 200 enterprise AI agents and established strategic collaborations with OpenAI and Google Cloud.
+**Role scope:** As a Client Engagement Manager, Jayesh likely manages key stakeholder relationships and oversees the successful delivery of complex AI-driven digital transformation projects.
+
+**Verified facts**
+- F1 [company/initiative] Infosys has announced a strategic collaboration with OpenAI to accelerate enterprise AI transformation. — [source](https://www.infosys.com/newsroom/press-releases/2026/collaboration-accelerate-enterprise-ai-transformation.html)
+- F2 [company/expansion] Infosys is expanding its footprint in Switzerland with a new Zurich office to accelerate enterprise AI journeys. — [source](https://www.infosys.com/newsroom/press-releases/2026/expands-accelerate-enterprise-ai-journeys-zurich.html)
+- F3 [company/launch] Infosys launched over 200 enterprise AI agents powered by its Topaz AI offerings and Google Cloud's Vertex AI Platform. — [source](https://www.infosys.com/services/data-ai-topaz/insights/google-cloud-collaborate.html)
+- F4 [company/launch] Infosys launched the Infosys Modernization Solution, a new AI-driven services framework utilizing Pega Blueprint and Infosys ILEAD. — [source](https://www.infosys.com/newsroom/features/2026/launches-ai-driven-modernization-solution.html)
+- F5 [company/business] Infosys sees 8-fold increase in new US H-1B approvals in FY26 — [source](https://www.deccanherald.com/business/companies/infosys-sees-8-fold-increase-in-new-us-h-1b-approvals-in-fy26-4233790)
+
+**Angles**
+- With Infosys rapidly expanding its AI-driven service frameworks like Topaz and modernization solutions, there is an increasing need for technical talent who can bridge the gap between data architecture and actionable business insights. (facts: F3, F4; proof: kpmg_sap_fabric)
+- As Infosys scales its enterprise AI offerings and expands operations globally, experience in data automation and optimizing reporting workflows for C-suite stakeholders is directly applicable to supporting your client engagement objectives. (facts: F1, F2; proof: kpmg_sac_dashboards)
+
+**Email 1** (90 words) — subject: `infosys topaz, data architecture`
+```text
+Hi Jayesh,
+
+Infosys recently launched over 200 enterprise AI agents powered by Topaz and Google Cloud's Vertex AI Platform.
+
+I'm a final-year economics student at NMIMS Mumbai and a consulting intern in KPMG's Technology & Data Analytics team. At KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
+
+I'm currently looking for a remote or part-time internship in data analytics or strategy consulting alongside my final year. Would you be open to a brief conversation about whether your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (45 words) — subject: `Re: infosys topaz, data architecture`
+```text
+Hi Jayesh,
+
+Infosys's strategic collaboration with OpenAI is also accelerating enterprise AI transformation. At KPMG, I also built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual workflow. Would it be useful if I sent over my one-page CV?
+
+Tanmay
+```
+
+**Follow-up 2** (34 words) — subject: `Re: infosys topaz, data architecture`
+```text
+Hi Jayesh,
+
+If this isn't a fit right now, no worries at all — I won't keep emailing. If there is someone else on the team better placed to speak with, please let me know.
 
 Tanmay
 ```
@@ -491,6 +659,120 @@ Tanmay
 Hi Anjani,
 
 If your team isn't looking for part-time analytics support right now, no worries at all — I won't keep emailing. If there is someone else on the supply chain team better placed to speak with, please feel free to let me know.
+
+Tanmay
+```
+QA: PASS after 2 attempt(s)
+
+---
+
+### Ramanjulu Gondolla — Senior Engagement Manager, Capgemini
+`ld_ca5923c73ec9` · state **APPROVED** · email `ramanjulu.gondolla@capgemini.com` **VERIFIED** (95, via smtp)
+**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
+> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (expansion: F2); no person-specific hook).
+
+**Hook confidence:** medium — company-level signal (expansion: F2); no person-specific hook
+**Company:** Capgemini is a global leader in partnering with companies to transform and manage their business by harnessing the power of technology. The firm focuses heavily on accelerating business transformation through AI, data modernization, and strategic cloud partnerships.
+**Role scope:** As a Senior Engagement Manager, Ramanjulu likely owns the end-to-end relationship, delivery quality, and strategic growth of key client accounts.
+
+**Verified facts**
+- F1 [person/role] Ramanjulu Gondolla was promoted to Senior Engagement Manager at Capgemini. — [source](https://www.linkedin.com/posts/ramanjulu-gondolla-b97169158_excited-to-share-that-ive-been-promoted-activity-7309427836140888065-3Eyw)
+- F2 [company/expansion] Capgemini expanded its partnership with Telia Sweden to accelerate AI-powered business transformation. — [source](https://www.capgemini.com/news/press-releases/capgemini-expands-partnership-with-telia-sweden-to-accelerate-ai-powered-business-transformation/)
+- F3 [company/expansion] Capgemini expanded its strategic partnership with Google Cloud to use agentic AI to revolutionize customer experiences. — [source](https://www.googlecloudpresscorner.com/2025-04-09-Capgemini-expands-strategic-partnership-with-Google-Cloud-to-revolutionize-customer-experiences-across-industries-with-agentic-AI)
+- F4 [company/news] Capgemini identified the top five tech trends driving agentic AI in 2027. — [source](https://mexicobusiness.news/cloudanddata/news/capgemini-identifies-top-5-tech-trends-driving-agentic-ai-2027)
+- F5 [company/news] Q3 2026 momentum led to an upgrade in Capgemini’s 2026 financial outlook. — [source](https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/)
+
+**Angles**
+- With Capgemini scaling its agentic AI and business transformation initiatives, your experience building automated data pipelines and managing complex SAP/Data Fabric integrations is directly applicable to supporting their current engagement delivery models. (facts: F2, F3, F4; proof: kpmg_sap_fabric)
+- Given Capgemini's recent financial momentum and focus on high-stakes delivery, your background in rebuilding performance-critical C-suite dashboards at KPMG aligns with the need for data-driven strategic consulting for their enterprise clients. (facts: F5; proof: kpmg_sac_dashboards)
+
+**Email 1** (89 words) — subject: `capgemini google cloud agentic AI`
+```text
+Hi Ramanjulu,
+
+Capgemini recently expanded its strategic partnership with Google Cloud around agentic AI implementations for customer experiences.
+
+I'm a final-year economics student at NMIMS Mumbai and a consulting intern in KPMG's Technology & Data Analytics team. In my work at KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
+
+I'm looking for a remote or part-time internship in strategy or data analytics alongside my studies. Would you be open to a brief conversation about how your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (45 words) — subject: `Re: capgemini google cloud agentic AI`
+```text
+Hi Ramanjulu,
+
+At KPMG, I also built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process. If your engagement teams need immediate support handling complex data pipelines, I can contribute right away. Is it worth a brief conversation?
+
+Tanmay
+```
+
+**Follow-up 2** (40 words) — subject: `Re: capgemini google cloud agentic AI`
+```text
+Hi Ramanjulu,
+
+If taking on a remote intern isn't a fit for your team right now, no worries at all—I won't keep emailing. If there is someone else at Capgemini who handles intern recruitment, I'd appreciate a quick pointer.
+
+Tanmay
+```
+QA: PASS after 2 attempt(s)
+
+---
+
+### Padmavathi Muniraj — Engagement Manager, Capgemini
+`ld_cd82918e7a39` · state **APPROVED** · email `pmuniraj@capgemini.com` **VERIFIED** (95, via smtp)
+**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
+> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (news: F1); no person-specific hook).
+
+**Hook confidence:** medium — company-level signal (news: F1); no person-specific hook
+**Company:** Capgemini is a global leader in partnering with companies to transform and manage their business by harnessing the power of technology. The firm focuses on strategic digital initiatives, including AI-powered business transformation and cloud-based customer experience innovation.
+**Role scope:** As an Engagement Manager, Padmavathi Muniraj likely owns the delivery of large-scale client projects, managing cross-functional teams to meet strategic objectives and performance targets.
+
+**Verified facts**
+- F1 [company/news] Capgemini upgraded its 2026 outlook due to positive momentum in the third quarter of 2026. — [source](https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/)
+- F2 [company/expansion] Capgemini expanded its partnership with Telia Sweden to accelerate AI-powered business transformation. — [source](https://www.capgemini.com/news/press-releases/capgemini-expands-partnership-with-telia-sweden-to-accelerate-ai-powered-business-transformation/)
+- F3 [company/initiative] Capgemini identified the top five technology trends that will drive agentic AI in 2027. — [source](https://mexicobusiness.news/cloudanddata/news/capgemini-identifies-top-5-tech-trends-driving-agentic-ai-2027)
+- F4 [company/expansion] Capgemini expanded its strategic partnership with Google Cloud to use agentic AI for revolutionizing customer experiences across industries. — [source](https://www.googlecloudpresscorner.com/2025-04-09-Capgemini-expands-strategic-partnership-with-Google-Cloud-to-revolutionize-customer-experiences-across-industries-with-agentic-AI)
+- F5 [company/expansion] Capgemini Expands to BullStreet. — [source](https://bullstreetsc.com/capgemini-expands-to-bullstreet/)
+
+**Angles**
+- Given Capgemini's recent emphasis on agentic AI partnerships and identifying trends for 2027, your experience building automated ETL pipelines for complex data sets could support their expanding technical delivery teams. (facts: F3, F4; proof: kpmg_sony_etl)
+- With Capgemini upgrading its 2026 outlook following strong growth, they are likely looking for talent that can hit the ground running on strategy and analytics tasks to support increased client demand. (facts: F1; proof: yokohama_pricing)
+
+**Email 1** (90 words) — subject: `capgemini google cloud partnership`
+```text
+Hi Padmavathi,
+
+Capgemini recently expanded its partnership with Google Cloud to use agentic AI for customer experiences across industries.
+
+I am a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team, looking for a remote or part-time analytics internship. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+Would it be worth a short conversation to see if my data work could be useful to your team, or is someone else better placed to ask?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (54 words) — subject: `Re: capgemini google cloud partnership`
+```text
+Hi Padmavathi,
+
+I also wanted to share another practical example from my work. At KPMG, I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive, and owned the CEO dashboard data feeds.
+
+Would you be open to a quick conversation about potential part-time or remote internship opportunities?
+
+Tanmay
+```
+
+**Follow-up 2** (36 words) — subject: `Re: capgemini google cloud partnership`
+```text
+Hi Padmavathi,
+
+If there are no remote or part-time analytics openings right now, no worries — I won't keep emailing. If someone else at Capgemini oversees intern hiring for data teams, I would appreciate a quick pointer.
 
 Tanmay
 ```

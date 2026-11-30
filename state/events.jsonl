@@ -17,3 +17,7 @@
 {"email": "nishanthr@tata.com", "kind": "bounced", "lead_id": "ld_f94e7597abcd", "ts": "2026-11-26T17:59:29+00:00"}
 {"email": "pmunipalli@hcltech.com", "kind": "bounced", "lead_id": "ld_5a7568b9fed9", "ts": "2026-11-26T17:59:30+00:00"}
 {"email": "ankur.khanna@sas.com", "kind": "bounced", "lead_id": "ld_171c09811531", "ts": "2026-11-26T17:59:31+00:00"}
+{"kind": "sent", "lead_id": "ld_0250171f2995", "message_id": "<179602898455.2265.4460891836998921312@gmail.com>", "step": 0, "subject": "banking ai, sony etl work", "to": "hemantj@kpmg.com", "ts": "2026-11-30T08:56:25+00:00"}
+{"kind": "sent", "lead_id": "ld_156c4132255f", "message_id": "<179602906029.2265.13011681587517158143@gmail.com>", "step": 0, "subject": "tata chemicals ivsd investment", "to": "smahadevia@tatachemicals.com", "ts": "2026-11-30T08:57:41+00:00"}
+{"kind": "sent", "lead_id": "ld_01d90dd509f9", "message_id": "<179602913148.2265.2900964114193524218@gmail.com>", "step": 0, "subject": "global games economic models", "to": "kartik_anand@mckinsey.com", "ts": "2026-11-30T08:58:52+00:00"}
+{"kind": "sent", "lead_id": "ld_ca30297af07a", "message_id": "<179602925641.2265.12499320929329365587@gmail.com>", "step": 0, "subject": "ofi digital deforestation strategy", "to": "gaurav.grover@ofi.com", "ts": "2026-11-30T09:00:57+00:00"}

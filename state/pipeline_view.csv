@@ -1,13 +1,4 @@
 id,state,state_reason,tier,score,name,title,company,domain,email,email_status,email_confidence,hook,subject,body,sends,last_sent,source,updated_at
-ld_0250171f2995,APPROVED,QA passed,A,94,Hemant Jhajhria,Head of Consulting,KPMG,kpmg.com,hemantj@kpmg.com,VERIFIED,95,high,"banking ai, sony etl work","Hi Hemant,
-
-I noticed your talk on how AI will affect the banking sector. I'm a final-year economics student at NMIMS and currently a consulting intern in KPMG's Technology & Data Analytics team in Mumbai. In my work here, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
-
-As I prepare to graduate, I'm looking for a part-time or remote strategy or analytics internship alongside my final year. Would you be open to a short chat about how your team takes on interns?
-
-Best,
-Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-26T18:02:07+00:00
 ld_0c6feff7d25e,APPROVED,QA passed,B,68,Moka Bhikshalu,Chief Data Officer,Business Transformation,thehackettgroup.com,mbhikshalu@thehackettgroup.com,CATCH_ALL,80,low,python etl and enterprise data,"Hi Moka,
 
 I noticed your focus on helping scaling tech founders turn enterprise data into faster decisions.
@@ -41,17 +32,17 @@ I'm looking for a remote or part-time internship alongside my final year. Would 
 Best,
 Tanmay Kaper
 BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-24T23:59:45+00:00
-ld_156c4132255f,APPROVED,QA passed,A,90,Shivang Mahadevia,Head Of Strategy,Tata Chemicals,tatachemicals.com,smahadevia@tatachemicals.com,VERIFIED,95,medium,tata chemicals ivsd investment,"Hi Shivang,
+ld_1d1af89ba3cb,APPROVED,QA passed,A,86,Manjunath Revanna,"Engagement Manager, Capgemini",Capgemini,capgemini.com,manjunath.r@capgemini.com,VERIFIED,95,medium,"capgemini google cloud, sap fabric","Hi Manjunath,
 
-Tata Chemicals recently committed ₹515 crore toward a new IVSD manufacturing facility.
+Capgemini recently expanded its strategic partnership with Google Cloud to build agentic AI solutions for customer experiences.
 
-I'm a final-year economics student at NMIMS writing to see if your strategy team takes on part-time intern support. During my internship at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+I'm a final-year economics student at NMIMS Mumbai, currently interning in KPMG's Technology & Data Analytics team. At KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
 
-Would it be worth a short conversation to see if my background in pricing and portfolio analysis could help with your upcoming expansion plans?
+I'm looking for a remote or part-time internship in consulting or data analytics alongside my final year. Would it be worth a brief conversation, or is there someone else on your team better placed to ask?
 
 Best,
 Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-26T18:02:26+00:00
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:52:56+00:00
 ld_2b5246617cc7,APPROVED,QA passed,B,71,Vikas Yadav,Principal,Corporate Strategy & M&A,arcweb.com,vyadav@arcweb.com,CATCH_ALL,80,medium,yokohama pricing + arc strategy,"Hi Vikas,
 
 ARC provides technology market research and advisory for industrial, energy, and manufacturing firms adapting to automation and Industrial AI.
@@ -74,6 +65,17 @@ I'm looking for a remote or part-time internship in strategy or data analytics a
 Best,
 Tanmay Kaper
 BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-27T05:12:03+00:00
+ld_5018b4e3d2ce,APPROVED,QA passed,B,72,Pedro Brito de Sá,Head of Analytics,Sage,sage.com,deb@sage.com,CATCH_ALL,75,medium,sage intacct data pipelines,"Hi Pedro,
+
+Sage recently updated Sage Intacct to include financial AI agents and streamlined data imports.
+
+I'm a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+I'm looking for a remote part-time data analytics internship alongside my final year. Is it worth a quick conversation, or is there someone on your team better placed to ask?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:56:23+00:00
 ld_512710f267b6,APPROVED,QA passed,B,68,Amit Kapur,Vice President,"AI, Data and Analytics",nttdata.com,amit.kapur@nttdata.com,CATCH_ALL,82,low,"econ student, sony etl work","Hi Amit,
 
 I'm Tanmay Kaper, a final-year economics student at NMIMS Mumbai writing to learn if your AI, Data and Analytics team takes on remote or part-time interns.
@@ -85,6 +87,39 @@ Is it worth a quick conversation, or is there someone else on your team better p
 Best,
 Tanmay Kaper
 BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-24T23:58:13+00:00
+ld_55518659d024,APPROVED,QA passed,A,80,Rudra Dalmia,Founder,Turgon AI,turgon.ai,dalmia@turgon.ai,CATCH_ALL,75,medium,turgon AI data modernization,"Hi Rudra,
+
+I noticed Turgon AI recently partnered with DynPro to transform enterprise IT modernization.
+
+I am a final-year economics student at NMIMS Mumbai. During my internship in KPMG's technology and data analytics team, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
+
+Given Turgon AI's focus on building AI-ready infrastructure, I am looking for a remote internship in data analytics or strategy. Would you be open to a brief conversation to see if there is a fit?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:54:38+00:00
+ld_8a0669d3b6fe,APPROVED,QA passed,B,76,Felicity Browning,Head Of Analytics,2CV,2cv.com,felicity.browning@2cv.com,VERIFIED,95,high,2CV consumer insights,"Hi Felicity,
+
+I noticed your discussion on the role of consumer insight in driving FMCG innovation at 2CV.
+
+I am a final-year economics student at NMIMS Mumbai looking for a remote or part-time analytics internship. As a data analyst intern at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+
+Would you be open to a short conversation to see if my background might be useful for 2CV's analytics projects, or should I send over a one-page CV?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:55:57+00:00
+ld_ac7823d06616,APPROVED,QA passed,B,79,Jayesh Kumar,Client Engagement Manager,Infosys,infosys.com,kumar.j@infosys.com,CATCH_ALL,75,medium,"infosys topaz, data architecture","Hi Jayesh,
+
+Infosys recently launched over 200 enterprise AI agents powered by Topaz and Google Cloud's Vertex AI Platform.
+
+I'm a final-year economics student at NMIMS Mumbai and a consulting intern in KPMG's Technology & Data Analytics team. At KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
+
+I'm currently looking for a remote or part-time internship in data analytics or strategy consulting alongside my final year. Would you be open to a brief conversation about whether your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:55:02+00:00
 ld_c79ef9689aca,APPROVED,QA passed,A,80,Anjani Varshney,Head of Strategy: SCM & Manufacturing,boAt,boat-lifestyle.com,anjani.varshney@imaginemarketingindia.com,VERIFIED,95,high,boat supply chain strategy,"Hi Anjani,
 
 I saw your discussion on supply chain strategy and execution at boAt. As a final-year economics student at NMIMS Mumbai currently interning in KPMG’s technology and data analytics team, I focus on building quantitative tools for strategic decision-making.
@@ -96,6 +131,28 @@ I am looking for a remote or part-time strategy role alongside my final year. Wo
 Best,
 Tanmay Kaper
 BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-26T22:39:07+00:00
+ld_ca5923c73ec9,APPROVED,QA passed,A,86,Ramanjulu Gondolla,Senior Engagement Manager,Capgemini,capgemini.com,ramanjulu.gondolla@capgemini.com,VERIFIED,95,medium,capgemini google cloud agentic AI,"Hi Ramanjulu,
+
+Capgemini recently expanded its strategic partnership with Google Cloud around agentic AI implementations for customer experiences.
+
+I'm a final-year economics student at NMIMS Mumbai and a consulting intern in KPMG's Technology & Data Analytics team. In my work at KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
+
+I'm looking for a remote or part-time internship in strategy or data analytics alongside my studies. Would you be open to a brief conversation about how your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:53:41+00:00
+ld_cd82918e7a39,APPROVED,QA passed,A,86,Padmavathi Muniraj,Engagement Manager,Capgemini,capgemini.com,pmuniraj@capgemini.com,VERIFIED,95,medium,capgemini google cloud partnership,"Hi Padmavathi,
+
+Capgemini recently expanded its partnership with Google Cloud to use agentic AI for customer experiences across industries.
+
+I am a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team, looking for a remote or part-time analytics internship. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+Would it be worth a short conversation to see if my data work could be useful to your team, or is someone else better placed to ask?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",0,,search:serper,2026-11-30T08:54:17+00:00
 ld_171c09811531,BOUNCED,bounce notification via IMAP,B,64,Ankur Khanna,Vice President,"Data, Analytics and AI",sas.com,ankur.khanna@sas.com,CATCH_ALL,81,low,"sas analytics, kpmg dashboards","Hi Ankur,
 
 SAS Viya focuses on integrating advanced analytics and governance for enterprise decision-making across complex industries.
@@ -143,25 +200,31 @@ BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11
 ld_5c0a4a6298cd,DISQUALIFIED,rejected title term 'recruitment',,,Srinivasareddy Venna,Recruitment Consultant,Confidential ...,,,,,,,,0,,legacy_v1,2026-11-20T14:37:13+00:00
 ld_9125d998b3ef,DISQUALIFIED,Tier C (58): 58/100 → Tier C. Strongest: title_fit (title matches tier B ('engagement manager')). Weakest: signal (no signals found).,C,58,Hari Mutyala,Engagement Manager,Stryker,stryker.com,hari.mutyala@stryker.com,CATCH_ALL,84,low,,,0,,search:serper,2026-11-23T10:08:25+00:00
 ld_a467c7a2c3cf,DISQUALIFIED,title outside target seniority,,,Anil Kumar Putla,Dept Head,India YAMAHA Motor Pvt. Ltd.,,,,,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
+ld_6f0033daa02c,ENRICHED,domain: sofinagroup.com (search),,,Yanhuan Wang,Principal,Sofina,sofinagroup.com,,,,,,,0,,search:serper,2026-11-30T08:43:29+00:00
 ld_0f3852339f40,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Parag Shah,Founder and Partner,Amara Partners,amarapt.com,parag.shah@privateequityinternational.com,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:13+00:00
 ld_14cad4b8fede,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Sanil M Mhatre,Associate Partner,Management Consulting,managementconsulted.com,,,,,,,0,,search:serper,2026-11-23T10:03:53+00:00
 ld_180750fe8128,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Rishabh Chandra,EVP & Chief of Staff to Chairman,Murugappa Group,murugappa.com,rishabh@murugappa.com,UNVERIFIED_QUARANTINED,0,,,,0,,search:serper,2026-11-27T15:18:39+00:00
 ld_306f0bdbbf6a,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Abhishek Kochar,Partner,Strategy and M&A Consulting,fredericfernandezassociates.com,,,,,,,0,,search:serper,2026-11-23T10:04:34+00:00
 ld_39b19f891130,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Ramana Reddy,Manager Management Consulting,...,,ramana.reddy@whitehouse.gov,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:13+00:00
 ld_3ec91e724443,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Vikram Chandratrey,"Vice President, Marketing Tata Tea",Ex,exofficio.com,,,,,,,0,,search:serper,2026-11-26T18:00:24+00:00
+ld_55058ea5099e,NEEDS_ENRICHMENT,CATCH_ALL: catch-all domain; mailbox cannot be confirmed,,,Jyothi Guptha,Customer Engagement Manager,IBM,ibm.com,jyothi.guptha@ibm.com,CATCH_ALL,25,,,,0,,search:serper,2026-11-30T08:44:01+00:00
 ld_5579deba0553,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Prakkhar ..,Co-Founder,KPM Strategy Consulting,,,,,,,,0,,search:serper,2026-11-23T10:02:25+00:00
 ld_68a42509c56c,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Rohit Bhagwat,Founder & CEO,RidgeCrest Strategy Consulting,justdial.com,,,,,,,0,,search:serper,2026-11-23T10:02:49+00:00
 ld_6c1204d092bc,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Vibhas Chandrachood,Senior Consultant,Health Tech ...,,,,,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
 ld_705340120d61,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Adam Kay,TMT Strategy Senior Consultant,Monitor ...,,adam.kay@monitors.com,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
 ld_726bb9a7497b,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Ashish Sharma,Head of Strategy & Product,Transforming CX,coveo.com,,,,,,,0,,search:serper,2026-11-23T10:05:43+00:00
+ld_7abd029889c5,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Peter Perdue,"President, Popeyes, United States & Canada","Restaurant ... Vice President Finance, Burger King US & Canada.",,,,,,,,0,,search:serper,2026-11-30T08:44:50+00:00
 ld_83166561f662,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Megha Kapoor,Business Head,BPB Publications| Ex-EY,,,,,,,,0,,search:serper,2026-11-26T18:00:34+00:00
 ld_862eee737f0c,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Anu Kaimal,Founder @Matterfox Consulting,Insights & Brand Strategy,provokeinsights.com,,,,,,,0,,search:serper,2026-11-23T10:03:08+00:00
 ld_9cdb9a62ce16,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Ashish Khare,Chief of Staff (COO),GCC Strategy & Ops,,,,,,,,0,,search:serper,2026-11-26T18:00:36+00:00
 ld_a07c21ac930d,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Kara Vachon,"Senior Manager, Customer Strategy",...,,kara.vachon@whitehouse.gov,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
 ld_a543ed1ed69f,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Joseph Ooi,"Vice President, Infrastructure Private Equity",...,,joseph.ooi@whitehouse.gov,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
 ld_af7b9c72768b,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Siddharth R.,Vice President,Strategic planning & Insights,myworkdayjobs.com,,,,,,,0,,search:serper,2026-11-23T10:06:11+00:00
+ld_c25dd975d9b8,NEEDS_ENRICHMENT,CATCH_ALL: catch-all domain; mailbox cannot be confirmed,,,Mohamed Sajjath Hussain,Engagement Manager,PayPal,paypal.com,mohamed.hussain@paypal.com,CATCH_ALL,25,,,,0,,search:serper,2026-11-30T08:44:40+00:00
 ld_c373db8a1bb6,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Udayan Paranjpye,Partner,Vertebrand Management Consulting Pvt. Ltd.,unstop.com,,,,,,,0,,search:serper,2026-11-23T18:29:31+00:00
+ld_c62c561a835b,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Diana R.,Head of Marketing Strategy & Growth,Icebrg.co,icebrg.co,,,,,,,0,,search:serper,2026-11-30T08:45:17+00:00
 ld_c82b38c9d797,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Abhishek Singh,Engagement Manager,Strategic Accounts l PMP®,,,,,,,,0,,search:serper,2026-11-23T10:06:11+00:00
+ld_d33b9ca93795,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Mridul Shukla,Head of Marketing,"Retail Segment, Credit Cards & Loans",,,,,,,,0,,search:serper,2026-11-30T08:44:50+00:00
 ld_d94669499a8b,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Srinivas Rao,Marketing Director,AI-Driven B2B SaaS Growth,mediabistro.com,,,,,,,0,,search:serper,2026-11-23T10:05:08+00:00
 ld_de7ff3889b7a,NEEDS_ENRICHMENT,CATCH_ALL: catch-all domain; mailbox cannot be confirmed,,,Abhishek Bansal,Chief of Staff,SPJIMR 2023-25,spjimr.org,abhishek.bansal@spjimr.org,CATCH_ALL,25,,,,0,,search:serper,2026-11-26T18:00:46+00:00
 ld_e302161cb695,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Saloni Bhanushali,Chief of Staff,AI,ai.google,,,,,,,0,,search:serper,2026-11-26T18:00:55+00:00
@@ -237,6 +300,17 @@ Kind regards,
 
 Tanmay Kaper
 tanmay.kaper1401@gmail.com",1,2026-09-29T11:11:56.005117+00:00,legacy_v1,2026-11-20T14:35:31+00:00
+ld_01d90dd509f9,SENT,step 0 sent,A,89,Kartik Anand,Associate Partner,McKinsey & Company,mckinsey.com,kartik_anand@mckinsey.com,CATCH_ALL,75,high,global games economic models,"Hi Kartik,
+
+Your article outlined a practical application of the global games approach for solving economic models with multiple outcomes.
+
+As a final-year economics student at NMIMS Mumbai, I focus on applying quantitative tools to strategy problems. As a data analyst intern at Yokohama Off-Highway Tyres I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+
+I am looking for a remote or part-time internship in strategy or research alongside my final year. Would it be useful if I sent over a one-page CV?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-30T08:58:52+00:00,search:serper,2026-11-30T08:58:52+00:00
 ld_02181f484d9c,SENT,v1 status Sent,,,Sapna Nair,Group Manager,Corporate Strategy - Infosys ...,infosyspublicservices.com,sapna@infosyspublicservices.com,,,,Quick question on Infosys strategy,"Dear Sapna,
 
 I noticed Infosys' recent partnership with Microsoft to expand AI‑driven digital services.
@@ -272,6 +346,15 @@ Thank you for considering my request.
 Kind regards,
 Tanmay Kaper
 tanmay.kaper1401@gmail.com",1,2026-09-21T19:53:52.584725+00:00,legacy_v1,2026-11-20T14:35:31+00:00
+ld_0250171f2995,SENT,step 0 sent,A,94,Hemant Jhajhria,Head of Consulting,KPMG,kpmg.com,hemantj@kpmg.com,VERIFIED,95,high,"banking ai, sony etl work","Hi Hemant,
+
+I noticed your talk on how AI will affect the banking sector. I'm a final-year economics student at NMIMS and currently a consulting intern in KPMG's Technology & Data Analytics team in Mumbai. In my work here, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+As I prepare to graduate, I'm looking for a part-time or remote strategy or analytics internship alongside my final year. Would you be open to a short chat about how your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-30T08:56:25+00:00,search:serper,2026-11-30T08:56:25+00:00
 ld_025716b2c742,SENT,v1 status Sent,,,Elizabeth Bare,Director,Liz Bare Consulting,,elizabeth.bare@dnb.com,,,,"Econ student, Liz Bare Consulting question","Dear Elizabeth,
 
 I was impressed by Liz Bare Consulting's recent policy brief on sustainable urban development, which highlights the challenges cities face in balancing growth and environmental goals. Your work in translating rigorous research into actionable policy aligns with my interest in evidence‑based economic analysis.
@@ -909,6 +992,17 @@ Thank you for your time.
 Kind regards,
 Tanmay Kaper
 tanmay.kaper1401@gmail.com",1,2026-09-07T15:46:11.557683+00:00,legacy_v1,2026-11-20T14:35:31+00:00
+ld_156c4132255f,SENT,step 0 sent,A,90,Shivang Mahadevia,Head Of Strategy,Tata Chemicals,tatachemicals.com,smahadevia@tatachemicals.com,VERIFIED,95,medium,tata chemicals ivsd investment,"Hi Shivang,
+
+Tata Chemicals recently committed ₹515 crore toward a new IVSD manufacturing facility.
+
+I'm a final-year economics student at NMIMS writing to see if your strategy team takes on part-time intern support. During my internship at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+
+Would it be worth a short conversation to see if my background in pricing and portfolio analysis could help with your upcoming expansion plans?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-30T08:57:41+00:00,search:serper,2026-11-30T08:57:41+00:00
 ld_15d7f78271b2,SENT,v1 status Sent,,,David George,"General Partner, Head of Growth Fund",a16z,a16z.com,david@a16z.com,,,,NMIMS economics student – question on a16z growth,"Dear David,
 
 I was impressed by a16z’s recent focus on scaling early‑stage SaaS companies through the Growth Fund, especially the portfolio companies highlighted in your latest quarterly briefing.
@@ -5838,6 +5932,17 @@ Thank you for considering my request.
 Kind regards,
 Tanmay Kaper
 tanmay.kaper1401@gmail.com",1,2026-08-24T19:31:48.093078+00:00,legacy_v1,2026-11-20T14:35:31+00:00
+ld_ca30297af07a,SENT,step 0 sent,A,88,Gaurav Grover,Chief Executive Officer,Olam Food Ingredients,ofi.com,gaurav.grover@ofi.com,VERIFIED,95,medium,ofi digital deforestation strategy,"Hi Gaurav,
+
+I noticed ofi is running a digital initiative to combat deforestation across its supply chains.
+
+I'm a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team. At KPMG, I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive and owning the CEO dashboard data feeds.
+
+Are you open to a short chat about how your team takes on remote analytics interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-30T09:00:57+00:00,search:serper,2026-11-30T09:00:57+00:00
 ld_ca72f94688de,SENT,v1 status Sent,,,Naveen Gainedi,"Managing Director, DataGrokr",,,naveen.gainedi@x.com,,,,data challenges at linkedin,"I've been following DataGrokr's work in enhancing LinkedIn's data capabilities. As someone who's worked on SAP Analytics Cloud projects at KPMG, I believe my analytical skills could support your team. I'd love to explore how my expertise can contribute to your initiatives. Would a quick 15-minute call this week work? 
 — Tanmay
 tanmay.kaper1401@gmail.com",1,2026-06-19T05:42:46+00:00,legacy_v1,2026-11-20T14:35:31+00:00
