@@ -165,65 +165,6 @@ QA: PASS after 1 attempt(s)
 
 ---
 
-### Manjunath Revanna — Engagement Manager, Capgemini, Capgemini
-`ld_1d1af89ba3cb` · state **APPROVED** · email `manjunath.r@capgemini.com` **VERIFIED** (95, via smtp)
-**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
-> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (expansion: F1); no person-specific hook).
-
-**Hook confidence:** medium — company-level signal (expansion: F1); no person-specific hook
-**Company:** Capgemini is a global consulting and technology services firm focused on digital transformation and AI‑powered business solutions, partnering with leaders like Telia Sweden and Google Cloud to accelerate AI adoption.
-**Role scope:** As an Engagement Manager, he likely owns client engagement delivery, steering project teams, and ensuring consulting engagements deliver measurable business outcomes.
-
-**Verified facts**
-- F1 [company/expansion] Capgemini expands partnership with Telia Sweden to accelerate AI-powered business transformation. — [source](https://www.capgemini.com/news/press-releases/capgemini-expands-partnership-with-telia-sweden-to-accelerate-ai-powered-business-transformation/)
-- F2 [company/expansion] Capgemini expands strategic partnership with Google Cloud to revolutionize customer experiences across industries with agentic AI. — [source](https://www.googlecloudpresscorner.com/2025-04-09-Capgemini-expands-strategic-partnership-with-Google-Cloud-to-revolutionize-customer-experiences-across-industries-with-agentic-AI)
-- F3 [company/launch] Capgemini launches its thirteenth Employee Share Ownership Plan. — [source](https://investors.capgemini.com/en/publication/capgemini-launches-its-thirteenth-employee-share-ownership-plan/)
-- F4 [company/initiative] Verkor and Capgemini develop a blueprint for digital solutions that support the low-carbon battery gigafactory in Dunkirk. — [source](https://capgemini.com/)
-- F5 [company/article] Discover how cloud is powering the next era of agentic AI in financial services. — [source](https://capgemini.com/)
-- F6 [company/expansion] Capgemini Expands to BullStreet. — [source](https://bullstreetsc.com/capgemini-expands-to-bullstreet/)
-
-**Angles**
-- Capgemini's recent expansion of its partnership with Google Cloud to deliver agentic AI experiences highlights a growing focus on AI‑driven consulting. An intern skilled in integrating SAP with Microsoft Data Fabric can contribute to these projects, bringing hands‑on data‑analytics expertise. (facts: F2; proof: kpmg_sap_fabric)
-- The launch of Capgemini's thirteenth Employee Share Ownership Plan signals continued growth and an emphasis on employee development. A part‑time or remote internship offers the flexibility to support strategy and pricing initiatives while gaining exposure to Capgemini’s consulting practice. (facts: F3; proof: yokohama_pricing)
-
-**Email 1** (90 words) — subject: `capgemini google cloud, sap fabric`
-```text
-Hi Manjunath,
-
-Capgemini recently expanded its strategic partnership with Google Cloud to build agentic AI solutions for customer experiences.
-
-I'm a final-year economics student at NMIMS Mumbai, currently interning in KPMG's Technology & Data Analytics team. At KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
-
-I'm looking for a remote or part-time internship in consulting or data analytics alongside my final year. Would it be worth a brief conversation, or is there someone else on your team better placed to ask?
-
-Best,
-Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
-```
-
-**Follow-up 1** (39 words) — subject: `Re: capgemini google cloud, sap fabric`
-```text
-Hi Manjunath,
-
-Another brief example of my work at KPMG: I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
-
-Would it be useful if I sent over a one-page CV?
-
-Tanmay
-```
-
-**Follow-up 2** (36 words) — subject: `Re: capgemini google cloud, sap fabric`
-```text
-Hi Manjunath,
-
-If your team isn't looking for part-time intern support right now, no worries — I won't keep emailing. If there is someone else at Capgemini better placed to speak with, I'd appreciate a quick pointer.
-
-Tanmay
-```
-QA: PASS after 1 attempt(s)
-
----
-
 ### Vikas Yadav — Principal, Corporate Strategy & M&A
 `ld_2b5246617cc7` · state **APPROVED** · email `vyadav@arcweb.com` **CATCH_ALL** (80, via catch_all)
 **Score 71/100 → Tier B** — title_fit 24/30 · company_fit 19/25 · deliverability 13/20 · signal 9/15 · hook_quality 6/10
@@ -498,6 +439,62 @@ QA: PASS after 1 attempt(s)
 
 ---
 
+### Yanhuan Wang — Principal, Sofina
+`ld_6f0033daa02c` · state **APPROVED** · email `yanhuan.wang@sofinagroup.com` **VERIFIED** (95, via smtp)
+**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
+> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (launch: F1); no person-specific hook).
+
+**Hook confidence:** medium — company-level signal (launch: F1); no person-specific hook
+**Company:** Sofina SA, a European entity, recently launched a EUR 545 million rights offering while Sofina Foods Europe expands its partnership network and launches industry resilience programmes such as Sofina Connect.
+**Role scope:** Likely oversees strategic initiatives, partnership expansions, and the execution of programmes that drive growth and stakeholder value for Sofina.
+
+**Verified facts**
+- F1 [company/launch] Sofina SA launches EUR 545 million rights offering, issuing up to 2,446,428 new shares representing 7.1% of the company. — [source](https://www.stockopedia.com/share-prices/sofina-sa-EBR:SOF/news/brief-sofina-launches-max-eur-545-mln-rights-offering-019e69e7-742f-766f-98ee-188186db4640/)
+- F2 [company/expansion] Sofina Foods Europe expanding partnership with Meat Business Women, adding Unlimited Membership to its long-standing collaboration. — [source](https://www.linkedin.com/posts/sofina-foods-europe_sofina-foods-are-excited-to-be-expanding-activity-7440041673394491392-kJ44)
+- F3 [company/initiative] Sofina Foods Europe unveiled 'Sofina Connect', a programme to support resilience of UK and Irish pig industry. — [source](https://www.sofinafoods.com/category/eu/)
+- F4 [person/role] The rise of China's global champions — [source](https://www.themerode.com/en/event/the-rise-of-chinas-global-champions-1659)
+- F5 [person/role] Yanhuan Wang - LinkedIn, Facebook - Mesh — [source](https://me.sh/profile/yanhuan-wang)
+
+**Angles**
+- Sofina Connect focuses on supporting resilience in the UK and Irish pig industry; an intern skilled in building responsive dashboards could help track key metrics and inform strategy decisions. (facts: F3; proof: kpmg_sac_dashboards)
+- The expansion of Sofina Foods Europe’s partnership with Meat Business Women introduces new membership opportunities that could benefit from market analysis to identify pricing gaps and value propositions. (facts: F2; proof: yokohama_pricing)
+
+**Email 1** (84 words) — subject: `sofina rights offering`
+```text
+Hi Yanhuan,
+
+Sofina SA recently launched a EUR 545 million rights offering, issuing up to 2,446,428 new shares.
+
+I am a final-year BSc Economics student at NMIMS Mumbai looking for a remote or part-time strategy or data analytics internship alongside my studies. As a data analyst intern at Yokohama Off-Highway Tyres, I analysed 10 competitor portfolios across 200+ SKUs to find pricing gaps for the strategy team.
+
+Would you be open to a short chat about how your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (41 words) — subject: `Re: sofina rights offering`
+```text
+Hi Yanhuan,
+
+At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process. I bring that same focus on data efficiency to support analytical research. Would it be worth a quick conversation?
+
+Tanmay
+```
+
+**Follow-up 2** (37 words) — subject: `Re: sofina rights offering`
+```text
+Hi Yanhuan,
+
+If this isn't a fit right now, no worries — I won't keep emailing. If there's someone else on your team who handles intern hiring, could you let me know who might be best to contact?
+
+Tanmay
+```
+QA: PASS after 2 attempt(s)
+
+---
+
 ### Felicity Browning — Head Of Analytics, 2CV
 `ld_8a0669d3b6fe` · state **APPROVED** · email `felicity.browning@2cv.com` **VERIFIED** (95, via smtp)
 **Score 76/100 → Tier B** — title_fit 27/30 · company_fit 19/25 · deliverability 20/20 · signal 0/15 · hook_quality 10/10
@@ -659,120 +656,6 @@ Tanmay
 Hi Anjani,
 
 If your team isn't looking for part-time analytics support right now, no worries at all — I won't keep emailing. If there is someone else on the supply chain team better placed to speak with, please feel free to let me know.
-
-Tanmay
-```
-QA: PASS after 2 attempt(s)
-
----
-
-### Ramanjulu Gondolla — Senior Engagement Manager, Capgemini
-`ld_ca5923c73ec9` · state **APPROVED** · email `ramanjulu.gondolla@capgemini.com` **VERIFIED** (95, via smtp)
-**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
-> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (expansion: F2); no person-specific hook).
-
-**Hook confidence:** medium — company-level signal (expansion: F2); no person-specific hook
-**Company:** Capgemini is a global leader in partnering with companies to transform and manage their business by harnessing the power of technology. The firm focuses heavily on accelerating business transformation through AI, data modernization, and strategic cloud partnerships.
-**Role scope:** As a Senior Engagement Manager, Ramanjulu likely owns the end-to-end relationship, delivery quality, and strategic growth of key client accounts.
-
-**Verified facts**
-- F1 [person/role] Ramanjulu Gondolla was promoted to Senior Engagement Manager at Capgemini. — [source](https://www.linkedin.com/posts/ramanjulu-gondolla-b97169158_excited-to-share-that-ive-been-promoted-activity-7309427836140888065-3Eyw)
-- F2 [company/expansion] Capgemini expanded its partnership with Telia Sweden to accelerate AI-powered business transformation. — [source](https://www.capgemini.com/news/press-releases/capgemini-expands-partnership-with-telia-sweden-to-accelerate-ai-powered-business-transformation/)
-- F3 [company/expansion] Capgemini expanded its strategic partnership with Google Cloud to use agentic AI to revolutionize customer experiences. — [source](https://www.googlecloudpresscorner.com/2025-04-09-Capgemini-expands-strategic-partnership-with-Google-Cloud-to-revolutionize-customer-experiences-across-industries-with-agentic-AI)
-- F4 [company/news] Capgemini identified the top five tech trends driving agentic AI in 2027. — [source](https://mexicobusiness.news/cloudanddata/news/capgemini-identifies-top-5-tech-trends-driving-agentic-ai-2027)
-- F5 [company/news] Q3 2026 momentum led to an upgrade in Capgemini’s 2026 financial outlook. — [source](https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/)
-
-**Angles**
-- With Capgemini scaling its agentic AI and business transformation initiatives, your experience building automated data pipelines and managing complex SAP/Data Fabric integrations is directly applicable to supporting their current engagement delivery models. (facts: F2, F3, F4; proof: kpmg_sap_fabric)
-- Given Capgemini's recent financial momentum and focus on high-stakes delivery, your background in rebuilding performance-critical C-suite dashboards at KPMG aligns with the need for data-driven strategic consulting for their enterprise clients. (facts: F5; proof: kpmg_sac_dashboards)
-
-**Email 1** (89 words) — subject: `capgemini google cloud agentic AI`
-```text
-Hi Ramanjulu,
-
-Capgemini recently expanded its strategic partnership with Google Cloud around agentic AI implementations for customer experiences.
-
-I'm a final-year economics student at NMIMS Mumbai and a consulting intern in KPMG's Technology & Data Analytics team. In my work at KPMG, I mapped the integration architecture between SAP environments and Microsoft Data Fabric for a client's data modernisation.
-
-I'm looking for a remote or part-time internship in strategy or data analytics alongside my studies. Would you be open to a brief conversation about how your team takes on interns?
-
-Best,
-Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
-```
-
-**Follow-up 1** (45 words) — subject: `Re: capgemini google cloud agentic AI`
-```text
-Hi Ramanjulu,
-
-At KPMG, I also built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process. If your engagement teams need immediate support handling complex data pipelines, I can contribute right away. Is it worth a brief conversation?
-
-Tanmay
-```
-
-**Follow-up 2** (40 words) — subject: `Re: capgemini google cloud agentic AI`
-```text
-Hi Ramanjulu,
-
-If taking on a remote intern isn't a fit for your team right now, no worries at all—I won't keep emailing. If there is someone else at Capgemini who handles intern recruitment, I'd appreciate a quick pointer.
-
-Tanmay
-```
-QA: PASS after 2 attempt(s)
-
----
-
-### Padmavathi Muniraj — Engagement Manager, Capgemini
-`ld_cd82918e7a39` · state **APPROVED** · email `pmuniraj@capgemini.com` **VERIFIED** (95, via smtp)
-**Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
-> 86/100 → Tier A. Strongest: deliverability (verified via smtp). Weakest: hook_quality (company-level signal (news: F1); no person-specific hook).
-
-**Hook confidence:** medium — company-level signal (news: F1); no person-specific hook
-**Company:** Capgemini is a global leader in partnering with companies to transform and manage their business by harnessing the power of technology. The firm focuses on strategic digital initiatives, including AI-powered business transformation and cloud-based customer experience innovation.
-**Role scope:** As an Engagement Manager, Padmavathi Muniraj likely owns the delivery of large-scale client projects, managing cross-functional teams to meet strategic objectives and performance targets.
-
-**Verified facts**
-- F1 [company/news] Capgemini upgraded its 2026 outlook due to positive momentum in the third quarter of 2026. — [source](https://www.capgemini.com/news/press-releases/q3-2026-momentum-drives-upgrade-in-capgeminis-2026-outlook/)
-- F2 [company/expansion] Capgemini expanded its partnership with Telia Sweden to accelerate AI-powered business transformation. — [source](https://www.capgemini.com/news/press-releases/capgemini-expands-partnership-with-telia-sweden-to-accelerate-ai-powered-business-transformation/)
-- F3 [company/initiative] Capgemini identified the top five technology trends that will drive agentic AI in 2027. — [source](https://mexicobusiness.news/cloudanddata/news/capgemini-identifies-top-5-tech-trends-driving-agentic-ai-2027)
-- F4 [company/expansion] Capgemini expanded its strategic partnership with Google Cloud to use agentic AI for revolutionizing customer experiences across industries. — [source](https://www.googlecloudpresscorner.com/2025-04-09-Capgemini-expands-strategic-partnership-with-Google-Cloud-to-revolutionize-customer-experiences-across-industries-with-agentic-AI)
-- F5 [company/expansion] Capgemini Expands to BullStreet. — [source](https://bullstreetsc.com/capgemini-expands-to-bullstreet/)
-
-**Angles**
-- Given Capgemini's recent emphasis on agentic AI partnerships and identifying trends for 2027, your experience building automated ETL pipelines for complex data sets could support their expanding technical delivery teams. (facts: F3, F4; proof: kpmg_sony_etl)
-- With Capgemini upgrading its 2026 outlook following strong growth, they are likely looking for talent that can hit the ground running on strategy and analytics tasks to support increased client demand. (facts: F1; proof: yokohama_pricing)
-
-**Email 1** (90 words) — subject: `capgemini google cloud partnership`
-```text
-Hi Padmavathi,
-
-Capgemini recently expanded its partnership with Google Cloud to use agentic AI for customer experiences across industries.
-
-I am a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team, looking for a remote or part-time analytics internship. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
-
-Would it be worth a short conversation to see if my data work could be useful to your team, or is someone else better placed to ask?
-
-Best,
-Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
-```
-
-**Follow-up 1** (54 words) — subject: `Re: capgemini google cloud partnership`
-```text
-Hi Padmavathi,
-
-I also wanted to share another practical example from my work. At KPMG, I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive, and owned the CEO dashboard data feeds.
-
-Would you be open to a quick conversation about potential part-time or remote internship opportunities?
-
-Tanmay
-```
-
-**Follow-up 2** (36 words) — subject: `Re: capgemini google cloud partnership`
-```text
-Hi Padmavathi,
-
-If there are no remote or part-time analytics openings right now, no worries — I won't keep emailing. If someone else at Capgemini oversees intern hiring for data teams, I would appreciate a quick pointer.
 
 Tanmay
 ```
@@ -949,6 +832,119 @@ If this isn't a fit, no worries — I won't keep emailing. Is there someone else
 Tanmay
 ```
 QA: FAIL after 2 attempt(s) — unsupported claim: The claim that reliable dashboard data feeds save teams significant time on Deloitte's corporate analytics projects is not supported by the facts.; style: Subject line lacks standard capitalization ('deloitte AI advantage for cfos').; style: Follow-up 1 presumes and lectures on the impact of dashboard data feeds for Deloitte's teams ('save teams significant time').
+
+---
+
+### Philip Martin — Head of Data, Global Channels & Streaming, BBC Studios
+`ld_cf264e3527bb` · state **NEEDS_REVIEW** · email `philip.martin@bbc.com` **VERIFIED** (85, via provider)
+**Score 84/100 → Tier A** — title_fit 27/30 · company_fit 19/25 · deliverability 20/20 · signal 8/15 · hook_quality 10/10
+> 84/100 → Tier A. Strongest: deliverability (verified via provider). Weakest: signal (growth signal (funding/hiring/expansion/launch)).
+
+**Hook confidence:** high — person-level hook found (post: F6)
+**Company:** BBC Studios is a global content company that produces, distributes, and commercializes content, currently expanding its regional streaming and channel operations across Europe.
+**Role scope:** Philip Martin likely oversees the data infrastructure, analytics strategy, and audience measurement integration required to support BBC Studios' global streaming expansion and new advertising architectures.
+
+**Verified facts**
+- F1 [company/expansion] BBC Studios expands in Spain with new Madrid-based channels and ... — [source](https://www.bbcstudios.com/news/bbc-studios-expands-in-spain-with-new-madrid-based-channels-and-streaming-team/)
+- F2 [company/expansion] BBC Studios is strengthening its investment in Spain and Portugal with the launch of a dedicated Iberia operation for its channels and streaming business, based ... — [source](https://www.bbcstudios.com/news/bbc-studios-expands-in-spain-with-new-madrid-based-channels-and-streaming-team/)
+- F3 [company/expansion] BBC Studios expands with in-house production and new development ... — [source](https://www.bbc.com/mediacentre/bbcstudios/2026/expands-expands-with-in-house-production-and-new-development-team-in-benelux)
+- F4 [company/expansion] BBC Studios is expanding its presence in Benelux by creating a local production base and the launch of a dedicated development team, marking the ... — [source](https://www.bbc.com/mediacentre/bbcstudios/2026/expands-expands-with-in-house-production-and-new-development-team-in-benelux)
+- F5 [company/launch] BBC Studios launches Affinity Network, a new premium advertising architecture ... — [source](https://www.bbcstudios.com/news/bbc-studios-launches-affinity-network-a-new-premium-advertising-architecture/)
+- F6 [person/post] An exciting data role has become available here at BBC Studios. — [source](https://www.linkedin.com/posts/philip-martin-analytics_head-of-data-solutions-activity-7504122865953202177-HN8T)
+
+**Angles**
+- With BBC Studios aggressively expanding its streaming and channels footprint in Spain, Portugal, and Benelux, they likely need analytical support to track viewership and performance data across these new markets. (facts: F1, F2, F3, F4; proof: kpmg_sony_etl)
+- As the team launches the new Affinity Network advertising architecture, someone with experience in automating ETL pipelines and building responsive executive dashboards could immediately assist with the data reporting needs of this new product. (facts: F5, F6; proof: kpmg_sac_dashboards)
+
+**Email 1** (89 words) — subject: `BBC studios viewership data`
+```text
+Hi Philip,
+
+BBC Studios is launching a dedicated Iberia operation for its channels and streaming business across Spain and Portugal.
+
+I'm a final-year economics student at NMIMS Mumbai interning in KPMG's Technology & Data Analytics team. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+As your team scales channel and streaming data infrastructure, I'm looking for a remote part-time internship in data analytics. Would you be open to a short chat about how your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (52 words) — subject: `Re: BBC studios viewership data`
+```text
+Hi Philip,
+
+BBC Studios also launched Affinity Network as a new advertising architecture. At KPMG, I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive, and owned the CEO dashboard data feeds. Would dashboarding support like this be useful for your team's expanding media reporting?
+
+Tanmay
+```
+
+**Follow-up 2** (33 words) — subject: `Re: BBC studios viewership data`
+```text
+Hi Philip,
+
+If this isn't a fit right now, no worries — I won't keep emailing. If there's anyone else on your data team I should reach out to instead, please let me know.
+
+Tanmay
+```
+QA: FAIL after 2 attempt(s) — unsupported claim: The statement that the recipient's team is currently scaling its 'data infrastructure' (the facts mention company expansion in Iberia and Benelux, but not specific infrastructure scaling projects).; unsupported claim: The claim that the team has 'expanding media reporting' (this specific activity is not mentioned in the verified facts or sender proof points).; style: The subject line 'BBC studios viewership data' is slightly misleading/vague as it implies the email is about BBC's own data rather than a career inquiry.
+
+---
+
+### Ryan Ginbey — Head of Analytics, Outra
+`ld_e5de28121877` · state **NEEDS_REVIEW** · email `rginbey@outra.co.uk` **VERIFIED** (85, via provider)
+**Score 80/100 → Tier A** — title_fit 27/30 · company_fit 19/25 · deliverability 20/20 · signal 8/15 · hook_quality 6/10
+> 80/100 → Tier A. Strongest: deliverability (verified via provider). Weakest: signal (growth signal (funding/hiring/expansion/launch)).
+
+**Hook confidence:** medium — company-level signal (launch: F4); no person-specific hook
+**Company:** Outra enriches customer profiles by appending over 400 real-world household signals, helping businesses build high-value UK audiences for targeted media and CRM activation. They recently expanded their offerings to include a platform for the Build to Rent sector and a dedicated team focused on the agency sector.
+**Role scope:** As Head of Analytics, Ryan Ginbey likely oversees the data modeling architecture and the development of the analytical pipelines required to transform raw household signals into actionable audience intelligence.
+
+**Verified facts**
+- F1 [company/business] Outra enriches profiles and builds high-value UK audiences from real household signals for activation across paid media and CRM channels. — [source](https://outra.co.uk/)
+- F2 [company/business] Outra appends over 400 real-world household signals, such as affluence and life stage, to profiles without using surveys or research panels. — [source](https://outra.co.uk/)
+- F3 [person/role] Ryan Ginbey is the Head of Analytics at Outra. — [source](https://outra.co.uk/company/about)
+- F4 [company/launch] Outra has launched a new Build to Rent platform. — [source](https://www.linkedin.com/posts/outra_outra-launches-newbuild-to-rentplatform-activity-7204806588635721728-Xtr8)
+- F5 [company/expansion] Outra is targeting the agency sector with the formation of its first dedicated team. — [source](https://www.decisionmarketing.co.uk/news/outra-targets-agency-sector-with-first-dedicated-team)
+
+**Angles**
+- With Outra expanding into the agency sector and launching a specialized Build to Rent platform, your experience building automated ETL pipelines for complex datasets could help scale their data ingestion and reporting capabilities for these new client bases. (facts: F4, F5; proof: kpmg_sony_etl)
+- Given Outra's core business of creating high-value audience segments for CRM and media activation, your background in optimizing C-suite dashboard performance and managing data feeds for major enterprise clients aligns directly with the need for high-fidelity data visualization and reporting. (facts: F1, F2; proof: kpmg_sac_dashboards)
+
+**Email 1** (95 words) — subject: `outra build to rent platform`
+```text
+Hi Ryan,
+
+Outra’s new Build to Rent platform and the expansion into the agency sector rely on the ingestion of household signals for audience modeling.
+
+I'm an economics student at NMIMS and a data intern at KPMG. At KPMG (Technology & Data Analytics), I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process. I'm looking for a remote internship alongside my final year and wondered if my experience with automated data pipelines could support your team's expansion.
+
+Would it be useful if I sent over a one-page CV?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (54 words) — subject: `Re: outra build to rent platform`
+```text
+Hi Ryan,
+
+Outra’s work in media and CRM activation requires high-fidelity reporting for clients. At KPMG I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive, and owned the CEO dashboard data feeds. Do you have any upcoming data visualization projects where a remote intern could help?
+
+Tanmay
+```
+
+**Follow-up 2** (35 words) — subject: `Re: outra build to rent platform`
+```text
+Hi Ryan,
+
+If an internship isn't a fit for the team right now, no worries—I won't keep emailing. If there is a better person to speak with regarding analytics support, please let me know.
+
+Tanmay
+```
+QA: FAIL after 2 attempt(s) — unsupported claim: The claim that Outra's work in media and CRM activation requires 'high-fidelity reporting' is an added outcome/benefit not supported by the provided facts.; unsupported claim: The specific technical claim that the Build to Rent platform and agency expansion 'rely on the ingestion of household signals for audience modeling' is a specific detail not present in the facts.; style: The opening sentence lectures the Head of Analytics about his own company's products and strategic expansion.; style: The subject line is vague and uses informal lowercase formatting.
 
 ---
 
