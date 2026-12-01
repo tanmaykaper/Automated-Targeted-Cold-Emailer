@@ -328,6 +328,66 @@ QA: PASS after 1 attempt(s)
 
 ---
 
+### Rex Poursoltani — Vice President of Operations, Taco Bueno Restaurants
+`ld_5a7a9cc97f19` · state **APPROVED** · email `rex@sunholdings.net` **VERIFIED** (95, via smtp)
+**Score 88/100 → Tier A** — title_fit 30/30 · company_fit 24/25 · deliverability 20/20 · signal 8/15 · hook_quality 6/10
+> 88/100 → Tier A. Strongest: title_fit (title matches tier A ('president'); relevant function ('operations')). Weakest: signal (growth signal (funding/hiring/expansion/launch)).
+
+**Hook confidence:** medium — company-level signal (expansion: F1); no person-specific hook
+**Company:** Taco Bueno operates 127 locations across Texas, Oklahoma and Arkansas while expanding its footprint with a nine‑store development and introducing new menu lines that emphasize customization.
+**Role scope:** Likely owns overall operational efficiency, supply‑chain management, expansion strategy and ensuring that new stores and menu offerings meet performance targets.
+
+**Verified facts**
+- F1 [company/expansion] Taco Bueno currently operates 127 locations across Texas, Oklahoma, and Arkansas. — [source](https://tacobueno.com/about)
+- F2 [company/launch] Taco Bueno has reintroduced fan-favorite Brisket and Street Corn Elote with Tajín®. — [source](https://www.businesswire.com/news/home/20260928479994/en/Taco-Bueno-Brings-Back-Fan-Favorite-Brisket-and-Street-Corn-Elote-with-Tajn)
+- F3 [company/expansion] Taco Bueno is expanding its footprint with a nine-store development. — [source](https://www.franchising.com/news/20071106_taco_bueno_expands_its_footprint_with_a_nine_store.html)
+- F4 [company/initiative] A new menu line at Taco Bueno emphasizes customization. — [source](https://www.qsrmagazine.com/chains/taco-bueno/page/2/)
+- F5 [company/launch] Taco Bueno launches a new Tex‑Mex brand campaign. — [source](https://www.qsrweb.com/news/taco-bueno-launches-new-tex-mex-brand-campaign/)
+- F6 [company/initiative] Taco Bueno celebrates two years of ‘Tacos with a Purpose’ offering free tacos. — [source](https://tacobueno.com/taco-bueno-celebrates-two-years-of-tacos-with-a-purpose-with-a-free-taco/)
+- F7 [company/expansion] Taco Bueno is expanding in Texas by opening a new location at 310 This Way. — [source](https://www.prnewswire.com/news/taco-bueno/)
+
+**Angles**
+- Your experience building automated ETL pipelines can help Taco Bueno analyze sales and operational data across its 127 locations, identifying opportunities for menu and pricing optimization during expansion. (facts: F1, F3; proof: kpmg_sony_etl)
+- Your skills in rebuilding responsive C‑suite dashboards would enable real‑time monitoring of store performance and menu effectiveness, supporting data‑driven decisions during the launch of new locations and menu lines. (facts: F3, F4; proof: kpmg_sac_dashboards)
+
+**Email 1** (86 words) — subject: `taco bueno expansion + etl`
+```text
+Hi Rex,
+
+Taco Bueno is currently operating 127 locations across Texas, Oklahoma, and Arkansas, while expanding with a nine-store development.
+
+I'm a final-year economics student at NMIMS Mumbai and currently a consulting intern in KPMG's Technology & Data Analytics team. At KPMG, I built an automated Python ETL pipeline for Sony Entertainment's raw BARC viewership data, replacing a manual process.
+
+I'm looking for a remote data analytics internship alongside my final year. Would you be open to a short conversation about whether your team takes on interns?
+
+Best,
+Tanmay Kaper
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226
+```
+
+**Follow-up 1** (39 words) — subject: `Re: taco bueno expansion + etl`
+```text
+Hi Rex,
+
+Another area I focus on is dashboarding. At KPMG, I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, making them over 80% more responsive.
+
+Would it be useful if I sent over a one-page CV?
+
+Tanmay
+```
+
+**Follow-up 2** (36 words) — subject: `Re: taco bueno expansion + etl`
+```text
+Hi Rex,
+
+If this isn't a fit right now, no worries — I won't keep emailing. If there is someone else on your operations team better placed to ask, I'd appreciate you pointing me in their direction.
+
+Tanmay
+```
+QA: PASS after 1 attempt(s)
+
+---
+
 ### Yanhuan Wang — Principal, Sofina
 `ld_6f0033daa02c` · state **APPROVED** · email `yanhuan.wang@sofinagroup.com` **VERIFIED** (95, via smtp)
 **Score 86/100 → Tier A** — title_fit 24/30 · company_fit 24/25 · deliverability 20/20 · signal 12/15 · hook_quality 6/10
