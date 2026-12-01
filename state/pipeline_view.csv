@@ -167,6 +167,7 @@ BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11
 ld_5c0a4a6298cd,DISQUALIFIED,rejected title term 'recruitment',,,Srinivasareddy Venna,Recruitment Consultant,Confidential ...,,,,,,,,0,,legacy_v1,2026-11-20T14:37:13+00:00
 ld_9125d998b3ef,DISQUALIFIED,Tier C (58): 58/100 → Tier C. Strongest: title_fit (title matches tier B ('engagement manager')). Weakest: signal (no signals found).,C,58,Hari Mutyala,Engagement Manager,Stryker,stryker.com,hari.mutyala@stryker.com,CATCH_ALL,84,low,,,0,,search:serper,2026-11-23T10:08:25+00:00
 ld_a467c7a2c3cf,DISQUALIFIED,title outside target seniority,,,Anil Kumar Putla,Dept Head,India YAMAHA Motor Pvt. Ltd.,,,,,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
+ld_347c31396724,ENRICHED,domain: intelio.co.uk (search),,,Ian Stewart,Head of Marketing,Sopra Group Limited,intelio.co.uk,,,,,,,0,,search:serper,2026-12-01T12:20:18+00:00
 ld_0f3852339f40,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Parag Shah,Founder and Partner,Amara Partners,amarapt.com,parag.shah@privateequityinternational.com,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:13+00:00
 ld_14cad4b8fede,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Sanil M Mhatre,Associate Partner,Management Consulting,managementconsulted.com,,,,,,,0,,search:serper,2026-11-23T10:03:53+00:00
 ld_154c586446d2,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Dipin Pavithran,Restaurant Manager,Silversea,silversea.com,dipin.pavithran@silversea.com,UNVERIFIED_QUARANTINED,0,,,,0,,search:serper,2026-11-30T13:27:35+00:00
@@ -184,6 +185,7 @@ ld_68a42509c56c,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Rohit Bhagwat,Fo
 ld_6c1204d092bc,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Vibhas Chandrachood,Senior Consultant,Health Tech ...,,,,,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
 ld_705340120d61,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Adam Kay,TMT Strategy Senior Consultant,Monitor ...,,adam.kay@monitors.com,UNVERIFIED_QUARANTINED,20,,,,0,,legacy_v1,2026-11-20T14:37:14+00:00
 ld_726bb9a7497b,NEEDS_ENRICHMENT,all candidate emails INVALID,,,Ashish Sharma,Head of Strategy & Product,Transforming CX,coveo.com,,,,,,,0,,search:serper,2026-11-23T10:05:43+00:00
+ld_75be54eb4bbb,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Eva Pederzini,CMO,CEO,ceo.org,eva.pederzini@ceo.org,UNVERIFIED_QUARANTINED,0,,,,0,,search:serper,2026-12-01T12:21:27+00:00
 ld_7abd029889c5,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Peter Perdue,"President, Popeyes, United States & Canada","Restaurant ... Vice President Finance, Burger King US & Canada.",,,,,,,,0,,search:serper,2026-11-30T08:44:50+00:00
 ld_7e5dca90115e,NEEDS_ENRICHMENT,"UNVERIFIED_QUARANTINED: no mailbox-level evidence (SMTP blocked/inconclusive, no API verifier result)",,,Abhinav Chugh,Founder,Petcom,petcom.shop,abhinav.chugh@petcom.shop,UNVERIFIED_QUARANTINED,0,,,,0,,search:serper,2026-11-30T09:07:00+00:00
 ld_83166561f662,NEEDS_ENRICHMENT,no email found; company domain unresolved,,,Megha Kapoor,Business Head,BPB Publications| Ex-EY,,,,,,,,0,,search:serper,2026-11-26T18:00:34+00:00
@@ -1179,7 +1181,7 @@ I'm looking for a remote or part-time internship in consulting or data analytics
 Best,
 Tanmay Kaper
 BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-30T09:20:33+00:00,search:serper,2026-11-30T09:20:33+00:00
-ld_1d346f18bbd7,SENT,step 0 sent,A,85,Brijesh Arora,Group CTO and Head of Global Payments,Sasai Fintech,sasaifintech.com,brijesh@sasaifintech.com,VERIFIED,100,high,sasai western union app,"Hi Brijesh,
+ld_1d346f18bbd7,SENT,step 1 sent,A,85,Brijesh Arora,Group CTO and Head of Global Payments,Sasai Fintech,sasaifintech.com,brijesh@sasaifintech.com,VERIFIED,100,high,sasai western union app,"Hi Brijesh,
 
 Sasai Fintech recently launched an international money transfer app for South Africa with Western Union.
 
@@ -1189,7 +1191,7 @@ I am looking for a remote or part-time internship in data analytics or strategy 
 
 Best,
 Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-23T10:17:42+00:00,search:serper,2026-11-23T10:17:42+00:00
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",2,2026-12-01T12:21:28+00:00,search:serper,2026-12-01T12:21:28+00:00
 ld_1dcc76d21188,SENT,v1 status Sent,,,Rahul Pagadala,Senior Consultant,KPMG ...,,rahul.pagadala@kpmg.com,,,,KPMG data strategy quick intro,"Dear Rahul,
 
 I noticed KPMG’s recent publication on data‑driven audit methodologies for financial services.
@@ -7104,7 +7106,7 @@ Thank you for your time.
 Kind regards,
 Tanmay Kaper
 tanmay.kaper1401@gmail.com",1,2026-10-13T12:31:12.475114+00:00,legacy_v1,2026-11-20T14:35:31+00:00
-ld_e8955388b95e,SENT,step 0 sent,A,83,Graham Healy-Day,Associate Partner,McKinsey & Company,mckinsey.com,graham_healyday@mckinsey.com,CATCH_ALL,85,medium,google cloud enterprise AI,"Hi Graham,
+ld_e8955388b95e,SENT,step 1 sent,A,83,Graham Healy-Day,Associate Partner,McKinsey & Company,mckinsey.com,graham_healyday@mckinsey.com,CATCH_ALL,85,medium,google cloud enterprise AI,"Hi Graham,
 
 McKinsey recently launched an enterprise AI transformation group with Google Cloud.
 
@@ -7114,7 +7116,7 @@ Would it be worth a short conversation to see if my background fits any upcoming
 
 Best,
 Tanmay Kaper
-BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",1,2026-11-24T04:26:23+00:00,search:serper,2026-11-24T04:26:23+00:00
+BSc Economics, NMIMS Mumbai '27 · linkedin.com/in/tanmay-k-a344b1226",2,2026-12-01T12:22:37+00:00,search:serper,2026-12-01T12:22:37+00:00
 ld_e977f4a40965,SENT,v1 status Sent,,,Dhanashri Jadhav,"Senior Analyst, Fintech",Inmar ...,,dhanashri.jadhav@inmar.com,,,,Inmar fintech role — quick question,"Dear Dhanashri,
 
 I was impressed by Inmar’s recent effort to digitize coupon settlement, which aligns with the broader fintech push toward seamless, data‑driven transactions.
