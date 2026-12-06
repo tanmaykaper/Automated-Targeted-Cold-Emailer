@@ -68,6 +68,18 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Lead data is personal data, so it lives in a private repo, never in this public one.
+      - uses: actions/checkout@v6
+        with:
+          repository: tanmaykaper/Cold-Emailer
+          ref: outbound-state
+          path: .state-repo
+          token: ${{ secrets.STATE_REPO_TOKEN }}
+          fetch-depth: 0
+
+      - name: Load private state
+        run: cp -a .state-repo/state ./state
+
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -121,8 +133,12 @@ jobs:
       # Runs even if the tick failed or was cancelled, so completed work (especially sends) is never lost.
       - name: Commit state
         if: always()
+        env:
+          STATE_BRANCH: outbound-state
         run: |
-          bash scripts/commit_state.sh "bot: ${{ github.event.inputs.command || 'tick' }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          rsync -a --delete state/ .state-repo/state/
+          cd .state-repo
+          bash ../scripts/commit_state.sh "bot: ${{ github.event.inputs.command || 'tick' }} $(date -u +%Y-%m-%dT%H:%MZ)"
 
       - name: Upload pipeline workbook
         if: always()
