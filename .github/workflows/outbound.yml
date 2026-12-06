@@ -74,7 +74,7 @@ jobs:
           repository: tanmaykaper/Cold-Emailer
           ref: outbound-state
           path: .state-repo
-          token: ${{ secrets.STATE_REPO_TOKEN }}
+          ssh-key: ${{ secrets.STATE_REPO_KEY }}
           fetch-depth: 0
 
       - name: Load private state
