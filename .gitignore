@@ -8,3 +8,7 @@ reports/runs/
 state/.*.tmp
 .DS_Store
 reports/
+
+# Lead/pipeline data is personal data: kept in a private repo, never committed here.
+state/
+.state-repo/

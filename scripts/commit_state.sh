@@ -4,7 +4,8 @@
 set -uo pipefail
 
 MSG="${1:-bot: state update}"
-PATHS=(state inputs)
+PATHS=(state)
+BRANCH="${STATE_BRANCH:-${GITHUB_REF_NAME:-main}}"
 
 git config user.name  "outbound-bot[actions]"
 git config user.email "outbound-bot@users.noreply.github.com"
@@ -17,13 +18,13 @@ fi
 git commit -q -m "$MSG"
 
 for attempt in 1 2 3 4 5; do
-  if git push -q origin HEAD:"${GITHUB_REF_NAME:-main}"; then
+  if git push -q origin HEAD:"$BRANCH"; then
     echo "Pushed state on attempt $attempt."
     exit 0
   fi
   echo "Push rejected (attempt $attempt); rebasing onto remote…"
-  git fetch -q origin "${GITHUB_REF_NAME:-main}"
-  if ! git rebase -q "origin/${GITHUB_REF_NAME:-main}"; then
+  git fetch -q origin "$BRANCH"
+  if ! git rebase -q "origin/$BRANCH"; then
     # Same-line conflict in a state file: keep the bot's version (it is the newer reconciliation).
     git checkout --theirs -- "${PATHS[@]}" 2>/dev/null || true
     git add -A "${PATHS[@]}"
