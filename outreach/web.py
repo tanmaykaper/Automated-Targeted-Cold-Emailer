@@ -52,6 +52,13 @@ class Search:
         out.append("duckduckgo")
         return out
 
+    def any_available(self) -> bool:
+        return any(self.http.available(p) for p in self.providers)
+
+    def unavailable_reason(self) -> str:
+        return "; ".join(f"{p}: {self.http.breakers[p].open_reason}" for p in self.providers
+                         if not self.http.available(p))
+
     def search(self, query: str, num: int = 8, news: bool = False) -> list[SearchResult]:
         key = (query, num, news)
         if key in self.cache:
