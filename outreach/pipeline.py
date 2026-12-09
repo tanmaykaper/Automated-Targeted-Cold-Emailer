@@ -200,6 +200,12 @@ def stage_discover(ctx: Context) -> None:
         created += res["created"]
         st.outcomes["search"] += res["created"]
         st.processed += res["results"]
+        if res["queries"] == 0 and res["last_error"]:
+            st.errors["search_unavailable"] += 1
+            st.notes.append(f"web search unavailable — {res['last_error']}. Top up Serper credits or add "
+                            "TAVILY_API_KEY; meanwhile drop Apollo/LinkedIn CSV exports into inputs/")
+        elif res["skipped_recent"] and res["queries"] == 0:
+            st.notes.append(f"all {res['skipped_recent']} queries for this week's slot ran recently — none repeated")
     elif created < remaining:
         st.notes.append("no SERPER_API_KEY/TAVILY_API_KEY — web discovery off (DuckDuckGo is used for research only)")
     by_week = dict(ctx.store.meta.get("discovered_by_week", {}))

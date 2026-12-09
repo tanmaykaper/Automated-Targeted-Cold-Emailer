@@ -59,6 +59,9 @@ class Metrics:
 QUOTA_429 = {"hunter"}
 # Providers whose 403 means rate-limited (Hunter docs) rather than forbidden
 RATE_403 = {"hunter"}
+# 4xx bodies that mean "account out of credits/quota" (e.g. Serper's 400 "Not enough credits")
+_CREDITS_GONE = re.compile(r"not enough credits|insufficient credits|out of credits|credits? (?:exhausted|exceeded)"
+                           r"|quota (?:exceeded|exhausted)|usage limit", re.I)
 
 
 class Http:
@@ -127,7 +130,10 @@ class Http:
                     self.trip(provider, f"HTTP {status} (site refuses automated fetches)" if is_site
                               else f"HTTP {status} (key invalid or plan lacks access)")
                     raise err
-                if status == 402 or (status == 429 and provider in QUOTA_429):
+                # Serper answers HTTP 400 {"message": "Not enough credits"} when the account is empty;
+                # other APIs phrase it similarly. That is a quota stop, not a bad request.
+                credits_gone = 400 <= status < 500 and bool(_CREDITS_GONE.search(body))
+                if status == 402 or (status == 429 and provider in QUOTA_429) or credits_gone:
                     err = ProviderError(provider, "quota", f"HTTP {status}: {body}", status)
                     self.metrics.errors[(provider, "quota")] += 1
                     self.trip(provider, f"HTTP {status} (quota/credits exhausted)")

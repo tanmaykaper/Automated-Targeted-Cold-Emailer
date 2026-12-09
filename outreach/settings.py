@@ -130,6 +130,9 @@ class Settings(BaseModel):
     randomize_sends: bool = True
     apollo_match_budget: int = 10
     search_budget_per_tick: int = 60
+    # Discovery: fresh search queries per tick, and how long before the same query may run again
+    discovery_queries_per_tick: int = 8
+    discovery_query_cooldown_days: int = 28
 
     # Sending behaviour
     # Mon–Fri, 09:00–18:30 recipient-local. GitHub fires scheduled runs only a few times a day at
@@ -196,6 +199,8 @@ def load_settings(**overrides) -> Settings:
         randomize_sends=_bool("RANDOMIZE_SENDS", True),
         apollo_match_budget=_int("APOLLO_MATCH_BUDGET", 10, 0, 500),
         search_budget_per_tick=_int("SEARCH_BUDGET_PER_TICK", 60, 0, 1000),
+        discovery_queries_per_tick=_int("DISCOVERY_QUERIES_PER_TICK", 8, 0, 100),
+        discovery_query_cooldown_days=_int("DISCOVERY_QUERY_COOLDOWN_DAYS", 28, 0, 365),
         min_send_delay_s=_int("MIN_SEND_DELAY_S", 60, 0, 3600),
         max_send_delay_s=_int("MAX_SEND_DELAY_S", 300, 0, 3600),
         tier_a_min=_int("TIER_A_MIN", 80, 1, 100),

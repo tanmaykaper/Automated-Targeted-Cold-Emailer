@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import timedelta
 
 from ..http import Http, ProviderError
 from ..icp import detect_region, title_tier
@@ -65,39 +66,72 @@ class SearchDiscovery:
         self.search = search
         self.s = settings
 
-    def run(self, store: Store, limit: int) -> dict:
-        week = utcnow().isocalendar()[1]
+    META_KEY = "discovery_queries"      # {query: ISO date it last ran}
+
+    @staticmethod
+    def candidate_queries(week: int) -> list[tuple[str, str, str]]:
+        """(query, geo, vertical) for this week's slot, round-robin across the slot's markets.
+        Depth 0–1 are the original fixed pair per market; deeper levels walk further titles/keywords."""
         slot = DISCOVERY_ROTATION[week % len(DISCOVERY_ROTATION)]
-        stats = {"queries": 0, "results": 0, "parsed": 0, "created": 0}
-        for i, (geo, vertical) in enumerate(slot):
-            kws = VERTICALS[vertical]["keywords"]
-            for j in range(2):
-                if stats["created"] >= limit:
-                    return stats
-                title = DISCOVERY_TITLES[(week + i * 2 + j) % len(DISCOVERY_TITLES)]
-                kw = kws[(week + j) % len(kws)]
+        out, seen = [], set()
+        for d in range(len(DISCOVERY_TITLES) * 2):
+            for i, (geo, vertical) in enumerate(slot):
+                kws = VERTICALS[vertical]["keywords"]
+                title = DISCOVERY_TITLES[(week + i * 2 + d) % len(DISCOVERY_TITLES)]
+                kw = kws[(week + d) % len(kws)]
                 q = f'site:linkedin.com/in "{title}" "{kw}" {geo} -jobs -hiring'
-                try:
-                    results = self.search.search(q, num=10)
-                except ProviderError as e:
-                    log.info("discovery search failed (%s)", e.category)
+                if q not in seen:
+                    seen.add(q)
+                    out.append((q, geo, vertical))
+        return out
+
+    def run(self, store: Store, limit: int) -> dict:
+        now = utcnow()
+        week = now.isocalendar()[1]
+        today = now.date()
+        cutoff = (today - timedelta(days=self.s.discovery_query_cooldown_days)).isoformat()
+        # Forget entries older than the cooldown so meta.json stays small.
+        ran: dict = {q: d for q, d in store.meta.get(self.META_KEY, {}).items() if d >= cutoff}
+        stats = {"queries": 0, "results": 0, "parsed": 0, "created": 0, "skipped_recent": 0,
+                 "failed": 0, "last_error": ""}
+        # Every tick used to re-run the same ~12 queries all week: identical results, credits burnt.
+        # Now a query runs at most once per cooldown and each tick spends a small fixed budget.
+        for q, geo, vertical in self.candidate_queries(week):
+            if stats["created"] >= limit or stats["queries"] >= self.s.discovery_queries_per_tick:
+                break
+            if q in ran:
+                stats["skipped_recent"] += 1
+                continue
+            if not self.search.any_available():
+                stats["last_error"] = self.search.unavailable_reason()
+                break
+            try:
+                results = self.search.search(q, num=10)
+            except ProviderError as e:
+                log.info("discovery search failed (%s)", e.category)
+                stats["failed"] += 1
+                stats["last_error"] = str(e)[:200]
+                if e.category in ("quota", "auth", "budget", "circuit_open"):
+                    break
+                continue
+            ran[q] = today.isoformat()
+            stats["queries"] += 1
+            stats["results"] += len(results)
+            for r in results:
+                p = parse_linkedin_result(r)
+                if not p:
                     continue
-                stats["queries"] += 1
-                stats["results"] += len(results)
-                for r in results:
-                    p = parse_linkedin_result(r)
-                    if not p:
-                        continue
-                    stats["parsed"] += 1
-                    parts = p["name"].split()
-                    lead = Lead(id="", source=f"search:{r.provider}", source_detail=q, outreach_mode=self.s.outreach_mode,
-                                vertical=vertical, region=detect_region(p["location"] or geo),
-                                person=Person(first_name=parts[0], last_name=parts[-1], full_name=p["name"],
-                                              title=p["title"], linkedin_url=p["linkedin_url"],
-                                              location=p["location"] or geo),
-                                company=Company(name=p["company"]))
-                    _, created = upsert(store, lead)
-                    stats["created"] += int(created)
+                stats["parsed"] += 1
+                parts = p["name"].split()
+                lead = Lead(id="", source=f"search:{r.provider}", source_detail=q, outreach_mode=self.s.outreach_mode,
+                            vertical=vertical, region=detect_region(p["location"] or geo),
+                            person=Person(first_name=parts[0], last_name=parts[-1], full_name=p["name"],
+                                          title=p["title"], linkedin_url=p["linkedin_url"],
+                                          location=p["location"] or geo),
+                            company=Company(name=p["company"]))
+                _, created = upsert(store, lead)
+                stats["created"] += int(created)
+        store.set_meta(self.META_KEY, dict(sorted(ran.items())))
         return stats
 
 
