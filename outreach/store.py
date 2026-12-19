@@ -118,6 +118,18 @@ class Store:
         lead.updated_at = utcnow()
         self._put(lead)
 
+    def delete(self, lead_id: str) -> None:
+        """Remove a lead and its identity keys. Only for leads never contacted (invariant: contacted
+        identities stay in the store forever so nobody is mailed twice)."""
+        lead = self.get(lead_id)
+        if lead is None:
+            return
+        if lead.sends:
+            raise ValueError(f"refusing to delete contacted lead {lead_id}")
+        self.db.execute("DELETE FROM leads WHERE id = ?", (lead_id,))
+        self.db.execute("DELETE FROM lead_keys WHERE lead_id = ?", (lead_id,))
+        self._dirty = True
+
     def get(self, lead_id: str) -> Lead | None:
         row = self.db.execute("SELECT data FROM leads WHERE id = ?", (lead_id,)).fetchone()
         return Lead.model_validate_json(row[0]) if row else None

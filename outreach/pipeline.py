@@ -16,7 +16,7 @@ from typing import Callable
 from pydantic import ValidationError
 
 from .drafting import Drafter
-from .enrich.domain import resolve_domain
+from .enrich.domain import company_name_ok, identity_ok, resolve_domain
 from .enrich.finders import build_finders, pattern_candidates
 from .http import Http, ProviderError
 from .icp import detect_vertical, title_tier
@@ -131,6 +131,30 @@ def stage_migrate(ctx: Context) -> None:
     res = migrate_legacy(ctx.store, ctx.s.state_dir / "legacy", ctx.s.outreach_mode)
     if "skipped" not in res:
         ctx.report.stage("migrate").outcomes.update({k: v for k, v in res.items() if isinstance(v, int)})
+    cleanup_bad_companies(ctx)
+
+
+def cleanup_bad_companies(ctx: Context) -> None:
+    """One-off repair for leads parsed from Tavily before 2026-12-19 (company = '27 years 1 month…').
+    Never-contacted ones are deleted so the fixed parser can rediscover them; contacted ones keep
+    their history but get no more follow-ups."""
+    if ctx.store.meta.get("cleanup_bad_companies_v1"):
+        return
+    st = ctx.report.stage("migrate")
+    for lead in list(ctx.store.all()):
+        if lead.sends:
+            ok, why = identity_ok(lead)
+            if not ok and lead.state == LeadState.SENT and not lead.legacy.get("no_followups"):
+                lead.legacy["no_followups"] = True
+                lead.legacy["no_followups_reason"] = f"identity check failed: {why}"
+                ctx.store.save(lead)
+                ctx.store.event("followups_stopped", lead.id, reason=why, email=lead.email)
+                st.outcomes["followups_stopped_identity"] += 1
+            continue
+        if not company_name_ok(lead.company.name)[0]:
+            ctx.store.delete(lead.id)
+            st.outcomes["deleted_bad_company"] += 1
+    ctx.store.set_meta("cleanup_bad_companies_v1", utcnow().date().isoformat())
 
 
 def stage_sync_replies(ctx: Context) -> None:
@@ -221,6 +245,10 @@ def _verify_lead(ctx: Context, lead: Lead) -> str:
     if any(ctx.suppression.blocked(c.email) for c in lead.candidates):
         lead.set_state(LeadState.DISQUALIFIED, "on suppression list")
         return "suppressed"
+    ok, why = company_name_ok(lead.company.name)
+    if not ok:
+        lead.set_state(LeadState.DISQUALIFIED, f"unusable company '{lead.company.name[:40]}': {why}")
+        return "disqualified_company"
     if lead.state == LeadState.DISCOVERED:
         domain, conf, src = resolve_domain(lead, ctx.search, lambda d: ctx.verifier.dns.mx(d)[0] in ("ok", "implicit"))
         if domain:
@@ -263,6 +291,10 @@ def _verify_lead(ctx: Context, lead: Lead) -> str:
 
     if hit:
         lead.email, lead.verification = hit.email, hit
+        ok, why = identity_ok(lead)
+        if not ok:
+            lead.set_state(LeadState.NEEDS_ENRICHMENT, f"identity check failed: {why}")
+            return "identity_mismatch"
         lead.set_state(LeadState.VERIFIED, f"{hit.status.value} ({hit.method}, confidence {hit.confidence})")
         return hit.status.value.lower()
     lead.verification = best
@@ -336,6 +368,13 @@ def _no_llm() -> str:
     raise LLMError("unavailable", "LLM quota exhausted for this run")
 
 
+def fix_greeting(msg, lead: Lead) -> None:
+    """Drafts written before honorific handling may open 'Hi Baby,' — use the real first name."""
+    want, have = lead.person.greeting_name(), lead.person.first_name
+    if want and have and want != have and msg.body.lstrip().startswith(f"Hi {have},"):
+        msg.body = msg.body.replace(f"Hi {have},", f"Hi {want},", 1)
+
+
 def stage_send(ctx: Context) -> None:
     st = ctx.report.stage("send")
     now = utcnow()
@@ -375,6 +414,13 @@ def stage_send(ctx: Context) -> None:
             ctx.store.save(lead)
             st.outcomes["blocked_unverified"] += 1
             continue
+        ok, why = identity_ok(lead)
+        if not ok:
+            # Possibly the wrong person: stop (also follow-ups) and leave it for a human to look at.
+            lead.set_state(LeadState.NEEDS_REVIEW, f"identity check failed: {why}")
+            ctx.store.save(lead)
+            st.outcomes["blocked_identity"] += 1
+            continue
         if not ctx.s.force_window and not in_send_window(lead, ctx.s, now):
             st.outcomes["outside_window"] += 1
             continue
@@ -388,6 +434,7 @@ def stage_send(ctx: Context) -> None:
                 st.outcomes["failed_reverify"] += 1
                 continue
         msg = lead.draft.step(step)
+        fix_greeting(msg, lead)
         info = {"lead": lead.id, "to": lead.email, "step": step, "subject": msg.subject,
                 "tier": lead.score.tier if lead.score else "", "words": msg.word_count}
         if ctx.s.dry_run:

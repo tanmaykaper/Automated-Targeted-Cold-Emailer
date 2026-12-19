@@ -55,6 +55,72 @@ def is_blocked(domain: str) -> bool:
         d.endswith(".gov") or ".gov." in d
 
 
+_DURATION = re.compile(r"\b\d+\s*(?:\+\s*)?(?:years?|yrs?|months?|mos?)\b", re.I)
+
+
+# Words that describe a function or field, not an employer: "Data, Analytics and AI", "Brand Strategy",
+# "Corporate Strategy & M&A" are LinkedIn headline fragments, not company names.
+_FUNCTION_WORDS = {
+    "ai", "analytics", "data", "and", "of", "the", "for", "in", "strategy", "strategic", "brand", "branding",
+    "business", "transformation", "corporate", "m", "a", "technology", "tech", "digital", "marketing", "growth",
+    "product", "products", "operations", "finance", "sales", "content", "health", "wellness", "advisor",
+    "advisory", "consultant", "go", "to", "market", "gtm", "innovation", "management", "leadership",
+    "engineering", "research", "science", "insights", "intelligence", "ml", "machine", "learning", "genai",
+    "cloud", "ecommerce", "commerce", "retail", "consumer", "fmcg", "investments", "investment", "banking",
+    "private", "equity", "venture", "capital", "public", "policy", "economics", "economic", "development",
+    "social", "impact", "media", "communications", "partnerships", "alliances", "projects", "program",
+    "programs", "solutions", "services", "experience", "customer", "people", "talent", "hr", "mba", "student",
+}
+
+
+# Real employers whose names happen to be made only of function words
+_REAL_FIRMS = {"strategy&", "socialcapital"}
+
+
+def company_name_ok(name: str) -> tuple[bool, str]:
+    """Is this a plausible employer name (not a scraped fragment like '27 years 1 month\\nLinkedIn:')?"""
+    n = (name or "").strip()
+    if len(n) < 2 or n.endswith(("...", "…")):
+        return False, "company name empty or truncated"
+    if "\n" in n or "\r" in n:
+        return False, "company name contains a line break"
+    if _DURATION.search(n):
+        return False, "company name is a duration"
+    if re.search(r"\blinked\s*in\b", n, re.I) or norm_company(n) in ("", "self employed", "freelance", "confidential",
+                                                                     "stealth", "stealth mode", "independent"):
+        return False, "company name is not an employer"
+    if n.count(",") >= 2:
+        return False, "company name looks like a skills list"
+    if not re.search(r"[A-Za-zÀ-ÿ]", n):
+        return False, "company name has no letters"
+    words = re.findall(r"[a-z]+", re.sub(r"\([^)]*\)", " ", n.lower()))
+    if words and all(w in _FUNCTION_WORDS for w in words) and n.lower().replace(" ", "") not in _REAL_FIRMS:
+        return False, "company name is a job function, not an employer"
+    return True, ""
+
+
+def identity_ok(lead) -> tuple[bool, str]:
+    """Send-time guard against mailing the wrong person: the employer must be a real name, and the
+    mailbox's domain must be the employer's domain (or plainly named after the employer)."""
+    c = lead.company
+    ok, why = company_name_ok(c.name)
+    if not ok:
+        return False, why
+    if not lead.email or "@" not in lead.email:
+        return False, "no email"
+    mail_dom = registrable(lead.email.split("@", 1)[1])
+    comp_dom = registrable(c.domain) if c.domain else ""
+    if mail_dom in WEBMAIL:
+        return False, f"personal webmail address ({mail_dom})"
+    if comp_dom and c.domain_source == "search" and name_match_score(c.name, comp_dom) < 0.7:
+        return False, f"company domain {comp_dom} does not match '{c.name}'"
+    if comp_dom and mail_dom == comp_dom:
+        return True, ""
+    if name_match_score(c.name, mail_dom) >= 0.7:
+        return True, ""
+    return False, f"email domain {mail_dom} is not {c.name}'s domain ({comp_dom or 'unresolved'})"
+
+
 def allowed_for(company: str, domain: str) -> bool:
     """Blocked domains are allowed only for the company that owns them (Google → google.com)."""
     return bool(domain) and (not is_blocked(domain) or name_match_score(company, domain) >= 1.0)
@@ -108,8 +174,9 @@ def resolve_domain(lead: Lead, search: Search, has_mx: Callable[[str], bool] = l
         d = registrable(host)
         if allowed_for(c.name, d) and name_match_score(c.name, d) >= 0.7 and has_mx(d):
             return d, 0.8, "description"
-    if not c.name or c.name.endswith(("...", "…")) or norm_company(c.name) in ("", "linkedin", "self employed", "freelance"):
-        return "", 0.0, "company name unusable"
+    ok, why = company_name_ok(c.name)
+    if not ok:
+        return "", 0.0, f"company name unusable: {why}"
     results = search.search(f'"{c.name}" official website', num=8)
     scored: dict[str, float] = {}
     core = [t for t in name_tokens(c.name) if t not in _GENERIC] or name_tokens(c.name)
@@ -118,9 +185,13 @@ def resolve_domain(lead: Lead, search: Search, has_mx: Callable[[str], bool] = l
         if not allowed_for(c.name, dom):
             continue
         score = name_match_score(c.name, dom)
+        # A page that merely mentions the company (a data broker, a news site) does not make its
+        # domain the company's: the domain itself must look like the company's name.
+        if score < 0.7:
+            continue
         text = (r.title + " " + r.snippet).lower()
         if core and all(t in text for t in core[:2]):
-            score = max(score, 0.6) + 0.1
+            score += 0.1
         scored[dom] = max(scored.get(dom, 0.0), min(score, 1.0))
     for dom, score in sorted(scored.items(), key=lambda kv: -kv[1]):
         if score < 0.6:

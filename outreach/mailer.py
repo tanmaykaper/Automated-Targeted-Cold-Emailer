@@ -97,23 +97,43 @@ class Gmail:
             log.warning("%s — reply detection and follow-ups disabled this tick", self.imap_error)
         return self.imap
 
+    def _retrying(self, op):
+        """Run an IMAP operation; on a dropped connection (Gmail resets idle sockets) reconnect once."""
+        for attempt in (0, 1):
+            m = self._imap()
+            if not m:
+                raise RuntimeError(self.imap_error)
+            try:
+                return op(m)
+            except (imaplib.IMAP4.abort, OSError) as e:
+                log.warning("IMAP connection dropped (%s); %s", type(e).__name__,
+                            "reconnecting" if attempt == 0 else "giving up for this tick")
+                try:
+                    m.logout()
+                except Exception:
+                    pass
+                self.imap = None
+                if attempt == 1:
+                    self.imap_error = f"IMAP connection lost: {type(e).__name__}"
+                    raise RuntimeError(self.imap_error) from e
+
     def _search(self, mailbox: str, criteria: str) -> list[bytes]:
-        m = self._imap()
-        if not m:
-            raise RuntimeError(self.imap_error)
-        typ, _ = m.select(f'"{mailbox}"', readonly=True)
-        if typ != "OK":
-            return []
-        typ, data = m.search(None, criteria)
-        return data[0].split() if typ == "OK" and data and data[0] else []
+        def op(m):
+            typ, _ = m.select(f'"{mailbox}"', readonly=True)
+            if typ != "OK":
+                return []
+            typ, data = m.search(None, criteria)
+            return data[0].split() if typ == "OK" and data and data[0] else []
+        return self._retrying(op)
 
     def _fetch_text(self, mailbox: str, num: bytes) -> str:
-        m = self._imap()
-        m.select(f'"{mailbox}"', readonly=True)
-        typ, data = m.fetch(num, "(BODY.PEEK[TEXT]<0.4000>)")
-        if typ != "OK" or not data or not isinstance(data[0], tuple):
-            return ""
-        return data[0][1].decode("utf-8", errors="replace")
+        def op(m):
+            m.select(f'"{mailbox}"', readonly=True)
+            typ, data = m.fetch(num, "(BODY.PEEK[TEXT]<0.4000>)")
+            if typ != "OK" or not data or not isinstance(data[0], tuple):
+                return ""
+            return data[0][1].decode("utf-8", errors="replace")
+        return self._retrying(op)
 
     def check_lead(self, lead: Lead) -> str:
         """'replied' | 'opted_out' | 'bounced' | 'none'. Raises RuntimeError if IMAP is unavailable."""

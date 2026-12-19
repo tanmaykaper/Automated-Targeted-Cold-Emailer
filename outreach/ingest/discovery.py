@@ -13,8 +13,9 @@ import re
 from datetime import timedelta
 
 from ..http import Http, ProviderError
+from ..enrich.domain import company_name_ok
 from ..icp import detect_region, title_tier
-from ..models import Company, Lead, Person, utcnow
+from ..models import HONORIFICS, Company, Lead, Person, utcnow
 from ..profile import DISCOVERY_ROTATION, DISCOVERY_TITLES, VERTICALS
 from ..settings import Settings
 from ..store import Store
@@ -24,9 +25,21 @@ from . import upsert
 log = logging.getLogger(__name__)
 
 _SEP = re.compile(r"\s+[-–—|]\s+")
-_EXPERIENCE = re.compile(r"Experience:\s*([^·|]+?)\s*(?:·|\||$)")
-_LOCATION = re.compile(r"Location:\s*([^·|]+?)\s*(?:·|\||$)")
+# Serper snippets: "Experience: Acme · Education: …". Tavily page text: "Experience: 27 years 1 month\nLinkedIn: …"
+# (a duration, not an employer). Never read across a line break.
+_EXPERIENCE = re.compile(r"Experience:[ \t]*([^·|\n]+?)[ \t]*(?:·|\||\n|$)")
+_LOCATION = re.compile(r"Location:[ \t]*([^·|\n]+?)[ \t]*(?:·|\||\n|$)")
 _NAME_OK = re.compile(r"^[A-Za-zÀ-ÿ.'’\-]+(?: [A-Za-zÀ-ÿ.'’\-]+){1,3}$")
+
+
+def split_name(full: str) -> list[str]:
+    """Name tokens without leading honorifics ('Baby Khushboo Sahu' → ['Khushboo', 'Sahu'])."""
+    parts = full.split()
+    while len(parts) > 2 and parts[0].lower().rstrip(".") in HONORIFICS:
+        parts = parts[1:]
+    if len(parts) == 2 and parts[0].lower().rstrip(".") in HONORIFICS:
+        parts = parts[1:]
+    return parts
 
 
 def _truncated(s: str) -> bool:
@@ -50,10 +63,10 @@ def parse_linkedin_result(r: SearchResult) -> dict | None:
     if len(parts) >= 3 and not company:
         company = parts[2]
     exp = _EXPERIENCE.search(r.snippet or "")
-    if exp and not _truncated(exp.group(1)):
+    if exp and not _truncated(exp.group(1)) and company_name_ok(exp.group(1).strip())[0]:
         company = exp.group(1).strip()
     loc = _LOCATION.search(r.snippet or "")
-    if _truncated(company) or company.lower() in ("linkedin", "self-employed", "freelance") or _truncated(title):
+    if _truncated(title) or not company_name_ok(company)[0]:
         return None
     if title_tier(title)[0] is None:
         return None
@@ -122,7 +135,7 @@ class SearchDiscovery:
                 if not p:
                     continue
                 stats["parsed"] += 1
-                parts = p["name"].split()
+                parts = split_name(p["name"])
                 lead = Lead(id="", source=f"search:{r.provider}", source_detail=q, outreach_mode=self.s.outreach_mode,
                             vertical=vertical, region=detect_region(p["location"] or geo),
                             person=Person(first_name=parts[0], last_name=parts[-1], full_name=p["name"],

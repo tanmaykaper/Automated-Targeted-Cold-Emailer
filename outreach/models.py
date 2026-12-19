@@ -51,6 +51,10 @@ class _Model(BaseModel):
     model_config = ConfigDict(extra="ignore", use_enum_values=False, validate_assignment=False)
 
 
+HONORIFICS = frozenset({"dr", "mr", "mrs", "ms", "miss", "prof", "er", "ca", "adv", "cs", "baby", "master", "kumari",
+                        "km", "shri", "sri", "smt", "sh", "capt", "col", "maj", "lt", "gen"})
+
+
 class Person(_Model):
     first_name: str = ""
     last_name: str = ""
@@ -65,6 +69,16 @@ class Person(_Model):
 
     def display_name(self) -> str:
         return self.full_name or f"{self.first_name} {self.last_name}".strip()
+
+    def greeting_name(self) -> str:
+        """First name for 'Hi …,' — skips honorifics/prefixes ('Baby Khushboo Sahu' → 'Khushboo')."""
+        toks = [t for t in (self.full_name or f"{self.first_name} {self.last_name}").split() if t]
+        first = self.first_name or (toks[0] if toks else "")
+        if first.lower().rstrip(".") in HONORIFICS:
+            rest = [t for t in toks if t.lower().rstrip(".") not in HONORIFICS]
+            if rest:
+                return rest[0]
+        return first
 
 
 class Company(_Model):

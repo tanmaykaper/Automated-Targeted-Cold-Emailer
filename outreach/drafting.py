@@ -176,7 +176,7 @@ class Drafter:
                  "if there is one and reference their exact remit." if tier == "A" else
                  "TIER B — tailored to their role and company; one sharp company/role observation is enough.")
         return f"""RECIPIENT
-Name: {lead.person.display_name()} (first name: {lead.person.first_name or lead.person.display_name().split()[0]})
+Name: {lead.person.display_name()} (first name: {lead.person.greeting_name()})
 Title: {lead.person.title}
 Company: {lead.company.name}
 Location: {lead.person.location or 'unknown'}
@@ -219,7 +219,7 @@ Example interest-based asks (adapt, don't copy verbatim): {' | '.join(goal['soft
 
     def _check(self, lead: Lead, dr: _Draft) -> tuple[list[str], list[str]]:
         dr.subject = normalize_subject(dr.subject)
-        first = lead.person.first_name or lead.person.display_name().split()[0]
+        first = lead.person.greeting_name()
         lint_issues = lint(dr.subject, dr.body, [dr.followup_1, dr.followup_2], first)
         valid = {f.id for f in (lead.dossier.verified_facts() if lead.dossier else [])}
         bad_ids = [i for i in dr.fact_ids if i not in valid]
@@ -241,9 +241,9 @@ Example interest-based asks (adapt, don't copy verbatim): {' | '.join(goal['soft
             attempts = 2
         subject = dr.subject.strip().rstrip(".")
         msgs = [EmailMessage(step=0, subject=subject, body=dr.body.strip() + "\n\n" + SIGN_OFF),
-                EmailMessage(step=1, subject=f"Re: {subject}", body=f"Hi {lead.person.first_name or ''},\n\n".replace(" ,", ",")
+                EmailMessage(step=1, subject=f"Re: {subject}", body=f"Hi {lead.person.greeting_name()},\n\n".replace(" ,", ",")
                              + dr.followup_1.strip() + f"\n\n{FOLLOWUP_SIGN_OFF}"),
-                EmailMessage(step=2, subject=f"Re: {subject}", body=f"Hi {lead.person.first_name or ''},\n\n".replace(" ,", ",")
+                EmailMessage(step=2, subject=f"Re: {subject}", body=f"Hi {lead.person.greeting_name()},\n\n".replace(" ,", ",")
                              + dr.followup_2.strip() + f"\n\n{FOLLOWUP_SIGN_OFF}")]
         return EmailDraft(messages=msgs, angle=dr.angle, fact_ids=dr.fact_ids, proof_point=dr.proof_point,
                           model=self.llm.model("writer"),
