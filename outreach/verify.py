@@ -230,6 +230,9 @@ class APIVerifiers:
         return "unknown", 0
 
 
+ACCEPT_ALL_CONFIDENCE = 45      # always below CATCH_ALL_MIN_CONFIDENCE's default of 70
+
+
 class Verifier:
     def __init__(self, http: Http, settings: Settings):
         self.s = settings
@@ -283,7 +286,9 @@ class Verifier:
             if proof:
                 conf = 75  # provider-verified on a catch-all server: likely, never certain
             elif cand.provider_status == "accept_all":
-                conf = cand.confidence
+                # The finder could not check the mailbox either: its score rates the name pattern.
+                # 4 of the 12 sent this way by Dec 2026 bounced, against 1 of the other 44.
+                conf = min(cand.confidence, ACCEPT_ALL_CONFIDENCE)
             elif api_conf:
                 conf = min(api_conf, 50)
             else:

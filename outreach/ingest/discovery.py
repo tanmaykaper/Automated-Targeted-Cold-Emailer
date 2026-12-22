@@ -13,8 +13,8 @@ import re
 from datetime import timedelta
 
 from ..http import Http, ProviderError
-from ..enrich.domain import company_name_ok
-from ..icp import detect_region, title_tier
+from ..enrich.domain import clean_company, company_name_ok
+from ..icp import clean_location, infer_region, title_tier
 from ..models import HONORIFICS, Company, Lead, Person, utcnow
 from ..profile import DISCOVERY_ROTATION, DISCOVERY_TITLES, VERTICALS
 from ..settings import Settings
@@ -57,11 +57,11 @@ def parse_linkedin_result(r: SearchResult) -> dict | None:
     title, company = "", ""
     if len(parts) >= 2:
         title = parts[1]
-        m = re.match(r"^(.+?)\s+(?:at|@)\s+(.+)$", title, re.I)
+        m = re.match(r"^(.+?)(?:\s+at\s+|\s*@\s*)(.+)$", title, re.I)
         if m:
             title, company = m.group(1).strip(), m.group(2).strip()
     if len(parts) >= 3 and not company:
-        company = parts[2]
+        company = clean_company(parts[2])
     exp = _EXPERIENCE.search(r.snippet or "")
     if exp and not _truncated(exp.group(1)) and company_name_ok(exp.group(1).strip())[0]:
         company = exp.group(1).strip()
@@ -70,7 +70,7 @@ def parse_linkedin_result(r: SearchResult) -> dict | None:
         return None
     if title_tier(title)[0] is None:
         return None
-    return {"name": name, "title": title, "company": company, "location": loc.group(1).strip() if loc else "",
+    return {"name": name, "title": title, "company": company, "location": clean_location(loc.group(1)) if loc else "",
             "linkedin_url": re.sub(r"\?.*$", "", r.url)}
 
 
@@ -137,11 +137,11 @@ class SearchDiscovery:
                 stats["parsed"] += 1
                 parts = split_name(p["name"])
                 lead = Lead(id="", source=f"search:{r.provider}", source_detail=q, outreach_mode=self.s.outreach_mode,
-                            vertical=vertical, region=detect_region(p["location"] or geo),
+                            vertical=vertical, region=infer_region(p["location"], p["linkedin_url"]),
                             person=Person(first_name=parts[0], last_name=parts[-1], full_name=p["name"],
-                                          title=p["title"], linkedin_url=p["linkedin_url"],
-                                          location=p["location"] or geo),
-                            company=Company(name=p["company"]))
+                                          title=p["title"], linkedin_url=p["linkedin_url"], location=p["location"]),
+                            # The city searched for is not where the person is: keep it as a note only.
+                            company=Company(name=p["company"]), legacy={"search_geo": geo})
                 _, created = upsert(store, lead)
                 stats["created"] += int(created)
         store.set_meta(self.META_KEY, dict(sorted(ran.items())))
@@ -186,9 +186,11 @@ class ApolloDiscovery:
                 if not p.get("has_email") or not p.get("id"):
                     continue
                 org = p.get("organization") or {}
+                # Apollo filtered on person_locations, so here the slot's city is where the person is.
+                place = "" if geo in ("remote", "think tank") else geo
                 lead = Lead(id="", source="apollo_api", source_detail=f"{geo}/{vertical}", outreach_mode=self.s.outreach_mode,
-                            vertical=vertical, region=detect_region(geo),
-                            person=Person(first_name=p.get("first_name", ""), title=p.get("title", ""), location=geo),
+                            vertical=vertical, region=infer_region(place),
+                            person=Person(first_name=p.get("first_name", ""), title=p.get("title", ""), location=place),
                             company=Company(name=org.get("name", "")), legacy={"apollo_id": p["id"]})
                 _, created = upsert(store, lead)
                 stats["created"] += int(created)

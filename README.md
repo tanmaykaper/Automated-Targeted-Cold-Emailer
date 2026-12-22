@@ -21,6 +21,7 @@ inside each recipient's local business hours. **Dry run is the default.**
  draft     65–110 word email + 2 follow-ups → lint + critic → one rewrite → APPROVED or NEEDS_REVIEW
  send      Mon–Fri 09:00–18:30 recipient-local, random 12–20/day (fixed per day) · 80/week · 0–5 per run (some runs skip), random 1–5 min gaps with occasional longer pauses,
            Gmail Sent-folder double-send guard, IMAP reply/bounce/opt-out detection; follow-ups 7 and 14 days later, only if the opener is confirmed in Sent
+          One new person per company per 21 days · no sends on public holidays · follow-ups pause 23 Dec–3 Jan · unknown time zone → 12:00–16:30 UTC
 ```
 One workflow (`.github/workflows/outbound.yml`) runs `python -m outreach tick` hourly on weekdays at :23.
 Every tick is idempotent, so a late or dropped GitHub cron is caught up by the next one. Each run writes a
@@ -49,8 +50,9 @@ Every tick is idempotent, so a late or dropped GitHub cron is caught up by the n
      (`MILLIONVERIFIER_API_KEY` / `ZEROBOUNCE_API_KEY` / `REOON_API_KEY` / `BOUNCER_API_KEY`)
    - Optional finders: `FINDYMAIL_API_KEY`, `PROSPEO_API_KEY`, `LEADMAGIC_API_KEY`, `ANYMAILFINDER_KEY`, `APOLLO_API_KEY`
 2. **Variables** (optional): `LIVE_SEND`, `OUTREACH_MODE` (`internship`|`job`), `DAILY_SEND_CAP`, `WEEKLY_CAP`,
-   `MAX_PER_RUN`, `WEEKLY_TARGET`, `CATCH_ALL_MIN_CONFIDENCE`, `LLM_PROVIDER`, `LLM_FAST_MODEL`, `LLM_WRITER_MODEL`.
-3. Review `outreach/profile.py`: it holds the sender's resume-grounded proof points, the ask, and the ICP.
+   `MAX_PER_RUN`, `COMPANY_COOLDOWN_DAYS`, `WEEKLY_TARGET`, `CATCH_ALL_MIN_CONFIDENCE`, `LLM_PROVIDER`, `LLM_FAST_MODEL`, `LLM_WRITER_MODEL`.
+3. Review `outreach/profile.py`: it holds the sender's resume-grounded proof points, the ask per kind of
+   reader (`AUDIENCES`), past employers never to contact, and the ICP.
 
 ### Local
 ```bash
@@ -66,7 +68,8 @@ cp .env.example .env            # fill in what you have
 SMTP mailbox probing needs outbound port 25, which is **blocked on GitHub-hosted runners** (and most home ISPs).
 So, without an API verifier:
 - Provider-verified emails (Apollo "Verified", Hunter "valid", Findymail…) pass after the syntax/role/MX checks.
-- Catch-all domains (e.g. McKinsey) pass only with provider proof, at confidence 75 (threshold 70).
+- Catch-all domains (e.g. McKinsey) pass only with provider proof, at confidence 75 (threshold 70). A finder's own
+  `accept_all` label is not proof: those addresses are quarantined (4 of the first 12 bounced).
 - **Pattern guesses are never sent**; they are quarantined to `needs_enrichment.csv`.
 
 Adding one API verifier lets the waterfall confirm `first.last@domain`-style guesses, which is where most

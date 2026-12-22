@@ -143,6 +143,10 @@ class Settings(BaseModel):
     max_send_delay_s: int = 300
     followup_gaps_days: tuple[int, ...] = (7, 7)
     max_followups: int = 2
+    # One new person per company in this many days; colleagues compare notes.
+    company_cooldown_days: int = 21
+    # Follow-ups pause over the year-end break ((month, day) start and end, inclusive); they go out after it.
+    followup_pause: tuple[tuple[int, int], tuple[int, int]] | None = ((12, 23), (1, 3))
 
     # Qualification
     tier_a_min: int = 80
@@ -201,6 +205,7 @@ def load_settings(**overrides) -> Settings:
         search_budget_per_tick=_int("SEARCH_BUDGET_PER_TICK", 60, 0, 1000),
         discovery_queries_per_tick=_int("DISCOVERY_QUERIES_PER_TICK", 8, 0, 100),
         discovery_query_cooldown_days=_int("DISCOVERY_QUERY_COOLDOWN_DAYS", 28, 0, 365),
+        company_cooldown_days=_int("COMPANY_COOLDOWN_DAYS", 21, 0, 365),
         min_send_delay_s=_int("MIN_SEND_DELAY_S", 60, 0, 3600),
         max_send_delay_s=_int("MAX_SEND_DELAY_S", 300, 0, 3600),
         tier_a_min=_int("TIER_A_MIN", 80, 1, 100),

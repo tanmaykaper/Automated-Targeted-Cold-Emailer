@@ -37,7 +37,7 @@ def test_extraction_can_only_cite_real_sentences():
     l = lead()
     sources = [Source("S1", "https://praxisga.com/", "Praxis", "Praxis is a consulting and transformation firm in India.", "site"),
                Source("S2", "https://news.example/a", "Panel on consumer India",
-                      "Panel on consumer India. Madhur Singhal spoke on a panel about Indian consumer markets.", "person")]
+                      "Panel on consumer India. Madhur Singhal spoke on a panel about Indian consumer markets. He runs Praxis.", "person")]
     llm = FakeLLM(facts=[
         pick("S1.1", "Praxis is a consulting and transformation firm in India", kind="business"),
         pick("S1.1", "duplicate pick", kind="business"),                                  # duplicate → ignored
@@ -79,7 +79,7 @@ def test_heuristic_extractor_skips_profile_pages(monkeypatch):
     search = FakeSearch({"Singhal": [SearchResult("Madhur Singhal - CEO - Praxis | LinkedIn", "https://in.linkedin.com/in/madhur",
                                                  "Madhur Singhal is CEO at Praxis Global Alliance in Mumbai with experience."),
                                     SearchResult("Podcast ep 12", "https://pod.example/12",
-                                                 "On this podcast Madhur Singhal discusses consumer demand in tier-2 Indian cities.")]})
+                                                 "On this podcast Madhur Singhal of Praxis discusses consumer demand in tier-2 Indian cities.")]})
     llm = FakeLLM()
     llm.available = False
     d = Researcher(Http(), Http(), search, llm, "internship").build(l)
@@ -159,7 +159,7 @@ def test_drafter_passes_and_appends_signature():
     d = Drafter(FakeLLM(), "internship").draft(_scored_lead())
     assert d.qa.passed and d.qa.attempts == 1
     assert d.step(0).body.endswith("linkedin.com/in/tanmay-k-a344b1226")
-    assert d.step(1).subject == "Re: praxis data work" and d.step(2)
+    assert d.step(1).subject == "Re: Praxis data work" and d.step(2)
 
 
 def test_drafter_rewrites_once_then_passes():
