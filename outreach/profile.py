@@ -47,7 +47,7 @@ class Sender:
         ),
         ProofPoint(
             "yokohama_pricing",
-            "As a data analyst intern at Yokohama Off-Highway Tyres I analysed 10 competitor "
+            "As an intern at Yokohama Off-Highway Tyres I analysed 10 competitor "
             "portfolios across 200+ SKUs to find pricing gaps for the strategy team",
         ),
         ProofPoint(
