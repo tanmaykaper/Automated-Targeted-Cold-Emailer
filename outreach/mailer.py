@@ -3,8 +3,8 @@
 Safety rails:
   * DRY_RUN defaults to true; nothing leaves the machine unless DRY_RUN=false.
   * Only APPROVED leads with a sendable verification (VERIFIED, or CATCH_ALL ≥ threshold).
-  * Recipient-local send windows (Mon–Thu 09:30–11:30, 14:00–16:00), daily/weekly/per-tick caps,
-    randomised human-like gaps between sends.
+  * Recipient-local send windows (weekdays, business hours, no public holidays), daily/weekly/per-tick
+    caps, randomised human-like gaps between sends. Follow-ups pause over the year-end break.
   * Suppression list (opt-outs, bounces, manual) is checked on every send.
   * Before a live send, Gmail's Sent folder is checked for an earlier message to the recipient,
     so a crashed run can never double-send.
@@ -12,6 +12,8 @@ Safety rails:
 """
 from __future__ import annotations
 
+import email
+import email.policy
 import email.utils
 import imaplib
 import logging
@@ -19,7 +21,7 @@ import random
 import re
 import smtplib
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage as MimeMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -28,10 +30,65 @@ from .icp import lead_timezone
 from .models import Lead, LeadState, SendRecord, utcnow
 from .settings import Settings
 from .verify import sendable
+from .web import html_to_text
 
 log = logging.getLogger(__name__)
 
-OPT_OUT_RX = re.compile(r"\b(unsubscribe|remove me|stop emailing|not interested|do not contact|don't contact|take me off)\b", re.I)
+OPT_OUT_RX = re.compile(
+    r"\b(?:remove me|unsubscribe me|please unsubscribe|stop (?:emailing|contacting|messaging)|not interested|"
+    r"do not (?:contact|e-?mail)|don['’]t (?:contact|e-?mail)|take me off|opt(?:ing)? out)\b|\A\W*unsubscribe\b", re.I)
+_AUTO_SUBJECT = re.compile(r"^\s*(?:automatic reply|auto(?:matic)?[- ]?(?:reply|response|responder)|autoreply|"
+                           r"out of (?:the )?office|ooo\b|away from (?:the )?office|on leave)", re.I)
+_MOVED = re.compile(
+    r"no longer (?:with|at|works?|working|employed|part of|in use|active|monitored|valid|associated)|"
+    r"\b(?:has|have) (?:left|moved on)|(?:new|updated|changed) e-?mail|e-?mail (?:address |id )?(?:has|have|is) (?:been |now )?chang", re.I)
+_ADDRESS = re.compile(r"[a-z0-9._%+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+", re.I)
+_QUOTE_START = re.compile(
+    r"^\s*(?:On\b.{5,200}?\bwrote:|-{2,}\s*(?:Original|Forwarded) Message|_{8,}|From:\s.+\n\s*(?:Sent|Date|To):)", re.I | re.M | re.S)
+
+
+def body_text(msg: MimeMessage) -> str:
+    """Decoded text of an email (base64 / quoted-printable / HTML), tolerant of a truncated download."""
+    parts = [p for p in msg.walk() if p.get_content_maintype() == "text" and not p.get_filename()]
+    for kind in ("plain", "html"):
+        for p in parts:
+            if p.get_content_subtype() == kind:
+                raw = p.get_payload(decode=True) or b""
+                try:
+                    text = raw.decode(p.get_content_charset() or "utf-8", errors="replace")
+                except LookupError:
+                    text = raw.decode("utf-8", errors="replace")
+                if text.strip():
+                    return html_to_text(text)[1] if kind == "html" else text
+    return ""
+
+
+def own_words(text: str) -> str:
+    """What the sender typed: without the quoted thread, '>' lines or anything after a '-- ' signature line."""
+    text = text.replace("\r\n", "\n")
+    if m := _QUOTE_START.search(text):
+        text = text[:m.start()]
+    text = re.split(r"^-- ?$", text, maxsplit=1, flags=re.M)[0]
+    return "\n".join(ln for ln in text.split("\n") if not ln.lstrip().startswith(">")).strip()
+
+
+def classify_reply(msg: MimeMessage, sent_at: datetime | None = None) -> str:
+    """'opted_out' | 'moved' (auto-reply: left, or a new address) | 'auto_reply' | 'replied'."""
+    text = own_words(body_text(msg))
+    auto = (msg.get("Auto-Submitted", "no").strip().lower() not in ("", "no")
+            or bool(msg.get("X-Autoreply") or msg.get("X-Autorespond"))
+            or msg.get("Precedence", "").strip().lower() in ("auto_reply", "junk")
+            or _AUTO_SUBJECT.search(msg.get("Subject", "")) is not None)
+    if not auto and sent_at:
+        try:    # nobody reads and answers a cold email within a minute and a half
+            got = email.utils.parsedate_to_datetime(msg.get("Date", ""))
+            got = got if got.tzinfo else got.replace(tzinfo=timezone.utc)
+            auto = timedelta(0) <= got - sent_at <= timedelta(seconds=90)
+        except (TypeError, ValueError):
+            pass
+    if auto:
+        return "moved" if _MOVED.search(text) else "auto_reply"
+    return "opted_out" if OPT_OUT_RX.search(text[:1500]) else "replied"
 
 
 class Suppression:
@@ -56,9 +113,38 @@ class Suppression:
         log.info("suppressed %s (%s)", e, reason)
 
 
+# 17:30–22:00 in India, 07:00–11:30 in New York, noon–16:30 in London: a tolerable hour almost anywhere.
+# Not narrower: GitHub fires only a few of the scheduled runs a day, at unpredictable times.
+UNKNOWN_ZONE_WINDOW_UTC = (12 * 60, 16 * 60 + 30)
+# Fixed-date public holidays, by recipient region ("" = everyone). Nothing is sent on these.
+HOLIDAYS: dict[str, tuple[tuple[int, int], ...]] = {
+    "": ((12, 24), (12, 25), (12, 26), (12, 31), (1, 1)),
+    "IN": ((1, 26), (8, 15), (10, 2)), "US": ((7, 4),), "US_W": ((7, 4),), "SG": ((8, 9),), "ME": ((12, 2), (12, 3)),
+    "AU": ((1, 26), (4, 25)),
+}
+
+
+def is_holiday(lead: Lead, day: date) -> bool:
+    return (day.month, day.day) in HOLIDAYS[""] + HOLIDAYS.get(lead.region, ())
+
+
+def followups_paused(settings: Settings, day: date) -> bool:
+    if not settings.followup_pause:
+        return False
+    start, end = settings.followup_pause
+    md = (day.month, day.day)
+    return start <= md <= end if start <= end else (md >= start or md <= end)
+
+
 def in_send_window(lead: Lead, settings: Settings, now: datetime | None = None) -> bool:
-    tz = ZoneInfo(lead_timezone(lead))
-    local = (now or utcnow()).astimezone(tz)
+    now = now or utcnow()
+    zone = lead_timezone(lead)
+    local = now.astimezone(ZoneInfo(zone or "UTC"))
+    if is_holiday(lead, local.date()):
+        return False
+    if not zone:
+        return local.weekday() in settings.send_weekdays and (
+            UNKNOWN_ZONE_WINDOW_UTC[0] <= local.hour * 60 + local.minute <= UNKNOWN_ZONE_WINDOW_UTC[1])
     if local.weekday() not in settings.send_weekdays:
         return False
     minutes = local.hour * 60 + local.minute
@@ -73,6 +159,10 @@ def week_bounds(now: datetime) -> tuple[datetime, datetime]:
 def day_bounds(now: datetime) -> tuple[datetime, datetime]:
     start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     return start, start + timedelta(days=1)
+
+
+def wire_bytes(mime: MimeMessage) -> bytes:
+    return mime.as_bytes(policy=email.policy.SMTP)
 
 
 class Gmail:
@@ -126,33 +216,43 @@ class Gmail:
             return data[0].split() if typ == "OK" and data and data[0] else []
         return self._retrying(op)
 
-    def _fetch_text(self, mailbox: str, num: bytes) -> str:
+    def _fetch_message(self, mailbox: str, num: bytes) -> MimeMessage:
         def op(m):
             m.select(f'"{mailbox}"', readonly=True)
-            typ, data = m.fetch(num, "(BODY.PEEK[TEXT]<0.4000>)")
-            if typ != "OK" or not data or not isinstance(data[0], tuple):
-                return ""
-            return data[0][1].decode("utf-8", errors="replace")
+            typ, data = m.fetch(num, "(BODY.PEEK[]<0.60000>)")
+            raw = data[0][1] if typ == "OK" and data and isinstance(data[0], tuple) else b""
+            return email.message_from_bytes(raw, policy=email.policy.default)
         return self._retrying(op)
 
     def check_lead(self, lead: Lead) -> str:
-        """'replied' | 'opted_out' | 'bounced' | 'none'. Raises RuntimeError if IMAP is unavailable."""
+        """'replied' | 'opted_out' | 'moved' | 'auto_reply' | 'bounced' | 'none'. A person's reply outranks an
+        automatic one. 'moved' also notes any new address in lead.legacy['new_email'] (never mailed
+        automatically: it is unverified). Raises RuntimeError if IMAP is unavailable."""
         last = lead.last_send
         if not last:
             return "none"
         since = (last.sent_at - timedelta(days=1)).strftime("%d-%b-%Y")
         addr = lead.email
         replies = self._search("INBOX", f'(FROM "{addr}" SINCE {since})')
-        if replies:
-            body = self._fetch_text("INBOX", replies[-1])
-            return "opted_out" if OPT_OUT_RX.search(body) else "replied"
+        auto = ""
+        for num in reversed(replies[-5:]):
+            msg = self._fetch_message("INBOX", num)
+            kind = classify_reply(msg, last.sent_at)
+            if kind in ("opted_out", "replied"):
+                return kind
+            if kind == "moved":
+                own = {addr.lower(), self.s.keys.sender_email.lower()}
+                new = [a for a in _ADDRESS.findall(own_words(body_text(msg))) if a.lower() not in own]
+                if new:
+                    lead.legacy["new_email"] = new[0].lower()
+            auto = kind if auto != "moved" else auto
         # Gmail DSNs come from mailer-daemon; Microsoft 365 / Exchange NDRs from postmaster@<tenant>.
         # "Delay" DSNs are transient warnings, not bounces.
         bounces = self._search(
             "INBOX",
             f'(OR FROM "mailer-daemon" FROM "postmaster" SINCE {since} BODY "{addr}" NOT SUBJECT "Delay")',
         )
-        return "bounced" if bounces else "none"
+        return "bounced" if bounces else auto or "none"
 
     def already_sent(self, to: str, subject: str, step: int, since: datetime) -> bool:
         """True if Gmail's Sent folder already holds this step (crash-recovery idempotency check)."""
@@ -203,7 +303,8 @@ class Gmail:
                                 filename="Tanmay_Kaper_CV.pdf")
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
             server.login(self.s.keys.sender_email, self.s.keys.gmail_app_password)
-            server.send_message(mime)
+            # Not send_message(): its default generator turns a line starting "From" into ">From".
+            server.sendmail(self.s.keys.sender_email, [lead.email], wire_bytes(mime))
         return SendRecord(step=step, sent_at=utcnow(), message_id=mid, subject=msg_spec.subject, to=lead.email)
 
     def close(self):

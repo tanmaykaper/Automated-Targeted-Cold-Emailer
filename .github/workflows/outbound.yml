@@ -120,6 +120,7 @@ jobs:
           WEEKLY_CAP: ${{ vars.WEEKLY_CAP || secrets.WEEKLY_CAP }}
           MAX_PER_RUN: ${{ vars.MAX_PER_RUN || secrets.MAX_PER_RUN }}
           CATCH_ALL_MIN_CONFIDENCE: ${{ vars.CATCH_ALL_MIN_CONFIDENCE }}
+          COMPANY_COOLDOWN_DAYS: ${{ vars.COMPANY_COOLDOWN_DAYS }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
           LLM_FAST_MODEL: ${{ vars.LLM_FAST_MODEL }}
           LLM_WRITER_MODEL: ${{ vars.LLM_WRITER_MODEL }}

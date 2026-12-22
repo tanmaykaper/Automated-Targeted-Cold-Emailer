@@ -60,7 +60,7 @@ _DURATION = re.compile(r"\b\d+\s*(?:\+\s*)?(?:years?|yrs?|months?|mos?)\b", re.I
 
 # Words that describe a function or field, not an employer: "Data, Analytics and AI", "Brand Strategy",
 # "Corporate Strategy & M&A" are LinkedIn headline fragments, not company names.
-_FUNCTION_WORDS = {
+FUNCTION_WORDS = {
     "ai", "analytics", "data", "and", "of", "the", "for", "in", "strategy", "strategic", "brand", "branding",
     "business", "transformation", "corporate", "m", "a", "technology", "tech", "digital", "marketing", "growth",
     "product", "products", "operations", "finance", "sales", "content", "health", "wellness", "advisor",
@@ -70,7 +70,35 @@ _FUNCTION_WORDS = {
     "private", "equity", "venture", "capital", "public", "policy", "economics", "economic", "development",
     "social", "impact", "media", "communications", "partnerships", "alliances", "projects", "program",
     "programs", "solutions", "services", "experience", "customer", "people", "talent", "hr", "mba", "student",
+    "big", "b", "c", "d", "saas", "blockchain", "acquisition", "recruitment", "wealthtech", "fintech", "gcc", "ops",
+    "planning", "portfolio", "risk", "credit", "campaign", "accounts", "global", "school", "government",
+    "consulting", "segment", "cards", "loans", "food",
 }
+# Words that describe a person, not an employer: "Podcast Host", "Angel Investor", "Marketing Head".
+_ROLE_WORDS = {
+    "podcast", "host", "speaker", "keynote", "author", "writer", "blogger", "mentor", "coach", "trainer", "investor",
+    "angel", "board", "member", "entrepreneur", "founder", "cofounder", "ceo", "cto", "cmo", "coo", "cfo", "dr", "ex",
+    "independent", "director", "thought", "leader", "leading", "head", "heads", "manager", "lead", "advisor", "technical",
+    "expert", "specialist", "professional", "luxury", "chief", "officer", "office", "s", "senior", "vice", "president",
+}
+_HEADLINE = re.compile(
+    r"\||•|\bl{1,2}\b.*[®™]|[!]|[’']\s?\d{2}\b|\b20\d\d\s*[-–]\s*\d\d|"                       # separators, batch years
+    r"\bdm (?:now|me|for)\b|looking (?:to|for)\b|\bwe[’']?re hiring\b|^\W*(?:now |actively )?hiring$|/\w+ hiring$|"                     # adverts
+    r"^(?:ex|former)\b[- ]|\bex-[a-z]|specializing|"                                                  # past jobs
+    r"^ai[- ](?:driven|powered)\b|"
+    r"^(?:head|director|vp|vice president|manager|founder|co-?founder|partner|lead|chief|president)\s+(?:of|at|-)\s|"
+    r"^(?:driving|building|helping|leading|enabling|empowering|transforming|scaling|creating|delivering|redefining|"
+    r"making|turning|shaping|growing|accelerating)\s+\S+", re.I)
+
+
+def clean_company(name: str) -> str:
+    """'Founder’s Office @ NextNation' → 'NextNation'. Longer headlines are left alone (and then rejected)."""
+    n = re.sub(r"[ \t]+", " ", name or "").strip()
+    left, at, right = n.partition("@")
+    if (at and right.strip() and "@" not in right and len(left.split()) <= 4
+            and not re.search(r"[|•]|\b(mba|pgdm|bba|b\.?tech|m\.?tech|phd|student|alum)", left, re.I)):
+        return right.strip()
+    return n
 
 
 # Real employers whose names happen to be made only of function words
@@ -93,8 +121,10 @@ def company_name_ok(name: str) -> tuple[bool, str]:
         return False, "company name looks like a skills list"
     if not re.search(r"[A-Za-zÀ-ÿ]", n):
         return False, "company name has no letters"
+    if _HEADLINE.search(n) or "@" in n or n.count(")") > n.count("(") or len(n.split()) > 8:
+        return False, "company name is a headline or slogan, not an employer"
     words = re.findall(r"[a-z]+", re.sub(r"\([^)]*\)", " ", n.lower()))
-    if words and all(w in _FUNCTION_WORDS for w in words) and n.lower().replace(" ", "") not in _REAL_FIRMS:
+    if words and all(w in FUNCTION_WORDS or w in _ROLE_WORDS for w in words) and n.lower().replace(" ", "") not in _REAL_FIRMS:
         return False, "company name is a job function, not an employer"
     return True, ""
 
@@ -119,6 +149,28 @@ def identity_ok(lead) -> tuple[bool, str]:
     if name_match_score(c.name, mail_dom) >= 0.7:
         return True, ""
     return False, f"email domain {mail_dom} is not {c.name}'s domain ({comp_dom or 'unresolved'})"
+
+
+# First words too common to identify an employer alone ("House of Makhana", "Tata Chemicals"): need the next word too.
+_WEAK_FIRST = {"house", "here", "first", "home", "black", "grain", "create", "origin", "state", "easy", "peace", "beauty",
+               "prime", "premium", "india", "indian", "american", "united", "national", "international", "general", "open",
+               "tata", "reliance", "aditya", "mahindra", "godrej", "adani", "bank", "blue", "green", "smart", "next", "good"}
+
+
+def mentions_employer(company: str, domain: str, text: str) -> bool:
+    """Does `text` name this employer, as whole words? Guards against namesakes ('ace' in 'place', another Tan)."""
+    def toks(x: str) -> list[str]:
+        return [t for t in re.sub(r"[^a-z0-9]+", " ", x.lower()).split() if t not in ("and", "the", "of")]
+    hay = f" {' '.join(toks(text))} "
+    core = toks(norm_company(re.sub(r"\([^)]*\)", " ", company or "")))
+    names = [" ".join(toks(a)) for a in re.findall(r"\(([^)]+)\)", company or "")]
+    if core:
+        weak = len(core[0]) < 4 or core[0] in _WEAK_FIRST or core[0] in _GENERIC or core[0] in FUNCTION_WORDS
+        names.append(" ".join(core[:3 if core[0] in ("here",) else 2]) if weak else core[0])
+    label = registrable(domain).split(".")[0] if domain else ""
+    if len(label) >= 5 and label not in _WEAK_FIRST:
+        names.append(label.replace("-", " "))
+    return any(n and f" {n} " in hay for n in names)
 
 
 def allowed_for(company: str, domain: str) -> bool:

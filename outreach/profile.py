@@ -15,8 +15,7 @@ from dataclasses import dataclass, field
 @dataclass(frozen=True)
 class ProofPoint:
     key: str
-    text: str           # wording the model may use (verbatim-safe)
-    fits: tuple[str, ...]  # verticals / functions where this is the strongest credential
+    text: str           # wording the model may use (verbatim-safe); AUDIENCES says who it suits
 
 
 @dataclass(frozen=True)
@@ -27,68 +26,55 @@ class Sender:
     linkedin: str = "linkedin.com/in/tanmay-k-a344b1226"
     headline: str = "BSc Economics student at NMIMS Mumbai (graduating May 2027)"
     identity: str = ("Tanmay Kaper, a final-year BSc Economics student at SVKM's NMIMS Mumbai (Sarla Anil Modi School "
-                     "of Economics), graduating May 2027, currently a Consulting Intern in KPMG's Technology & Data "
-                     "Analytics team in Mumbai. Skills: Python, R, SQL, advanced Excel, SAP Analytics Cloud, SAP Datasphere.")
+                     "of Economics), graduating May 2027. Completed a consulting internship in KPMG's Technology & Data "
+                     "Analytics team in Mumbai in 2026 (finished; no longer at KPMG). Skills: Python, R, SQL, advanced Excel, SAP Analytics Cloud, SAP Datasphere.")
     signature: str = "Tanmay Kaper\nBSc Economics, NMIMS Mumbai '27\nlinkedin.com/in/tanmay-k-a344b1226"
     proof_points: tuple[ProofPoint, ...] = field(default_factory=lambda: (
         ProofPoint(
-            "kpmg_sony_etl",
+            "kpmg_etl_pipeline",
             "At KPMG (Technology & Data Analytics), I built an automated Python ETL pipeline for "
-            "Sony Entertainment's raw BARC viewership data, replacing a manual process",
-            ("DATA_ANALYTICS", "CONSULTING", "STARTUP_TECH", "STARTUP_DATA_AI", "CORP_STRAT", "MEDIA"),
+            "a large media client's raw TV viewership data, replacing a manual process",
         ),
         ProofPoint(
-            "kpmg_sac_dashboards",
-            "At KPMG I rebuilt C-suite dashboards in SAP Analytics Cloud for Sony Entertainment, "
+            "kpmg_dashboards",
+            "At KPMG I rebuilt C-suite dashboards in SAP Analytics Cloud for a large media client, "
             "making them over 80% more responsive, and owned the CEO dashboard data feeds",
-            ("DATA_ANALYTICS", "CONSULTING", "CORP_STRAT", "STARTUP_DATA_AI", "STARTUP_FINTECH", "STARTUP_BRANDS",
-             "STARTUP_PRODUCT"),
         ),
         ProofPoint(
             "kpmg_sap_fabric",
             "At KPMG I mapped the integration architecture between SAP environments and Microsoft "
             "Data Fabric for a client's data modernisation",
-            ("DATA_ANALYTICS", "CONSULTING", "STARTUP_TECH", "STARTUP_DATA_AI"),
         ),
         ProofPoint(
             "yokohama_pricing",
             "As a data analyst intern at Yokohama Off-Highway Tyres I analysed 10 competitor "
             "portfolios across 200+ SKUs to find pricing gaps for the strategy team",
-            ("CORP_STRAT", "CONSULTING", "PE_VC", "IB", "STARTUP_CONSUMER", "STARTUP_FINTECH", "STARTUP_BRANDS",
-             "STARTUP_FOOD", "STARTUP_PRODUCT"),
         ),
         ProofPoint(
             "nightwalk_founder",
             "I founded Nightwalk Fashion, a D2C apparel brand that broke even within two months "
             "and runs at a 30% margin",
-            ("STARTUP_TECH", "STARTUP_IMPACT", "STARTUP_CONSUMER", "STARTUP_DATA_AI", "STARTUP_FINTECH", "STARTUP_BRANDS",
-             "STARTUP_FOOD", "STARTUP_PRODUCT", "PE_VC", "CORP_STRAT"),
         ),
         ProofPoint(
             "fame2_research",
             "I wrote a research paper on how effective India's FAME II policy was at driving EV adoption",
-            ("RESEARCH_ECON", "STARTUP_IMPACT", "CONSULTING", "STARTUP_FINTECH"),
         ),
         ProofPoint(
             "street_food_research",
             "I studied market structure and pricing in Mumbai's unregulated street-food sector "
             "(monopolistic competition)",
-            ("RESEARCH_ECON", "STARTUP_FOOD"),
         ),
         ProofPoint(
             "south_africa_research",
             "I wrote a report on South Africa's post-apartheid macroeconomic development policy",
-            ("RESEARCH_ECON",),
         ),
         ProofPoint(
             "thinqbator_vc",
             "I won first place at the Thinqbator business competition evaluating startups as a VC",
-            ("PE_VC", "STARTUP_TECH", "STARTUP_FINTECH"),
         ),
         ProofPoint(
             "ib_tutor",
             "I've mentored 50+ IB economics and business students through their research essays",
-            ("RESEARCH_ECON",),
         ),
     ))
     skills: str = "Python, R, SQL, advanced Excel, SAP Analytics Cloud, SAP Datasphere"
@@ -96,22 +82,56 @@ class Sender:
 
 SENDER = Sender()
 
+# Past employers are never pitched, and clients are never named in outreach.
+EXCLUDED_COMPANIES = ("kpmg",)
+CONFIDENTIAL_NAMES = ("sony",)
+FORMER_EMPLOYERS = ("KPMG",)        # drafts may not say or imply Tanmay works there now
+
+
+@dataclass(frozen=True)
+class Audience:
+    """What to ask for, and which credentials to lead with, for one kind of reader.
+    `work` may only name things the proof points or skills show Tanmay has done."""
+    role: str
+    work: str
+    proofs: tuple[str, ...]          # best first; the writer is offered only these
+
+
+AUDIENCES: dict[str, Audience] = {
+    "data": Audience("data analyst", "automating reports in Python and SQL, or building dashboards",
+                     ("kpmg_etl_pipeline", "kpmg_dashboards", "kpmg_sap_fabric")),
+    "founder": Audience("strategy and growth analyst", "competitor and pricing research, or tracking sales and margins",
+                        ("nightwalk_founder", "yokohama_pricing", "kpmg_etl_pipeline")),
+    "brand": Audience("growth analyst", "competitor pricing across SKUs, or tracking sales and margins",
+                      ("nightwalk_founder", "yokohama_pricing", "kpmg_dashboards")),
+    "consulting": Audience("research analyst", "competitor and pricing analysis, or cleaning and automating client data",
+                           ("yokohama_pricing", "kpmg_etl_pipeline", "kpmg_dashboards")),
+    "investing": Audience("investment research", "market research and competitor benchmarking on companies you're looking at",
+                          ("thinqbator_vc", "yokohama_pricing", "nightwalk_founder")),
+    "strategy": Audience("strategy analyst", "competitor and pricing analysis, or dashboards for leadership reporting",
+                         ("yokohama_pricing", "kpmg_dashboards", "nightwalk_founder")),
+    "research": Audience("research assistant", "cleaning and analysing data in R and Python, or policy research",
+                         ("fame2_research", "south_africa_research", "yokohama_pricing")),
+    "general": Audience("research and data analyst", "cleaning and analysing data in Python and Excel, or competitor research",
+                        ("yokohama_pricing", "kpmg_etl_pipeline", "kpmg_dashboards")),
+}
+
 MODE_GOALS = {
     "internship": {
-        "goal": "a remote or part-time internship in strategy, consulting, research or data analytics",
-        "availability": "available now for remote/part-time work alongside my final year",
+        "goal": "a part-time, remote {role} internship",
+        "availability": "available now, part-time alongside my final year",
         "soft_asks": (
-            "Would you be open to a short chat about how your team takes on interns?",
-            "Is it worth a quick conversation, or is there someone on your team better placed to ask?",
+            "Do you take on part-time interns for this, or is there someone better placed to ask?",
+            "Is that something your team could use? I can send a one-page CV.",
             "Would it be useful if I sent over a one-page CV?",
         ),
     },
     "job": {
-        "goal": "a full-time graduate analyst role in strategy, consulting, data analytics or economic research from 2027",
+        "goal": "a full-time graduate {role} role from mid-2027",
         "availability": "graduating May 2027 and open to remote, hybrid or on-site roles",
         "soft_asks": (
-            "Would you be open to a short chat about how your team hires graduates?",
-            "Is it worth a quick conversation, or is there someone better placed for me to ask?",
+            "Does your team hire graduates for this, or is there someone better placed for me to ask?",
+            "Is that something your team will need in 2027? I can send a one-page CV.",
             "Would it be useful if I sent over a one-page CV?",
         ),
     },
@@ -273,7 +293,8 @@ RESEARCH_MARKERS = ("think tank", "policy institute", "research institute", "uni
 
 # ── ICP: geography (India-first) ────────────────────────────────────────────
 INDIA_MARKERS = ("india", "mumbai", "delhi", "gurgaon", "gurugram", "noida", "bangalore", "bengaluru",
-                 "hyderabad", "pune", "chennai", "ahmedabad", "kolkata")
+                 "hyderabad", "pune", "chennai", "ahmedabad", "kolkata", "maharashtra", "karnataka", "haryana",
+                 "gujarat", "tamil nadu", "telangana", "jaipur", "indore", "kochi", "chandigarh")
 
 # Discovery rotation (geo search term, vertical id), one slot per ISO week.
 # Each slot: 4 startup entries (two non-tech: brands / food / consumer products, two tech; India hubs

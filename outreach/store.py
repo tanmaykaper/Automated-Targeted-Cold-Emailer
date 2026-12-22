@@ -185,7 +185,4 @@ class Store:
 
     def sends_between(self, start: datetime, end: datetime) -> int:
         """Count real sends (v1 legacy sends included; dry runs never create SendRecords)."""
-        n = 0
-        for lead in self.by_state(LeadState.SENT, LeadState.REPLIED, LeadState.BOUNCED, LeadState.OPTED_OUT):
-            n += sum(1 for s in lead.sends if start <= s.sent_at < end)
-        return n
+        return sum(1 for lead in self.all() for s in lead.sends if start <= s.sent_at < end)

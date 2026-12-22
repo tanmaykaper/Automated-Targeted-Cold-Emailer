@@ -3,7 +3,9 @@
 1. Gather sources: company website (home/about), company news & signals search, person search.
 2. Extract facts (fast model). Each fact must cite a source id and quote verbatim evidence.
 3. Verify programmatically: the quote must actually appear in the fetched source text, and
-   person facts must come from a source that names the person. Unverified facts are dropped.
+   person facts must come from a source that names the person AND their employer (or is their own
+   LinkedIn post), so a namesake's article is never credited to them. Dates come from the source,
+   never the model; company news older than a year is dropped.
 4. Synthesize (writer model): summary, role scope, 1–2 outreach angles citing fact ids only.
 5. hook_confidence is computed from the verified facts, not taken from the model.
 
@@ -15,14 +17,17 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from .dates import fact_date, is_recent, is_stale, parse_date
+from .enrich.domain import mentions_employer, registrable
 from .http import Http, ProviderError
+from .icp import fitted_proofs, outreach_goal
 from .llm import LLM, LLMError
-from .models import Fact, Lead, OutreachAngle, ResearchDossier, norm_company
-from .profile import MODE_GOALS, SENDER
+from .models import Fact, Lead, OutreachAngle, ResearchDossier, linkedin_slug, utcnow
 from .web import Search, SearchResult, fetch_text
 
 log = logging.getLogger(__name__)
@@ -32,7 +37,12 @@ log = logging.getLogger(__name__)
 NON_HOOK_HOSTS = ("rocketreach.co", "zoominfo.com", "signalhire.com", "contactout.com", "equilar.com",
                   "theofficialboard.com", "lusha.com", "apollo.io", "crunchbase.com", "facebook.com",
                   "instagram.com", "x.com", "twitter.com", "glassdoor", "ambitionbox", "naukri.com", "indeed.com",
-                  "linkedin.com/in/", "linkedin.com/company/", "linkedin.com/jobs", "wikipedia.org")
+                  "linkedin.com/in/", "linkedin.com/company/", "linkedin.com/jobs", "wikipedia.org",
+                  "theorg.com", "humantic.ai", "me.sh/", "tradeindia.com", "indiamart.com", "justdial.com",
+                  "seamless.ai", "scribd.com")
+
+# Company facts of these kinds are only worth opening with while they are news.
+NEWS_KINDS = ("news", "funding", "hiring", "launch", "expansion", "initiative")
 
 
 def _non_hook(url: str) -> bool:
@@ -47,6 +57,7 @@ class Source:
     title: str
     text: str
     origin: str  # site | news | person | signal
+    date: str = ""  # publisher's date as the search provider gave it
 
 
 class _Pick(BaseModel):
@@ -79,6 +90,8 @@ Each sentence has an id like S2.3 (source 2, sentence 3). Pick the 3-8 sentences
 relevant first line of a cold email to the prospect: launches, funding, hiring, expansion, new practices or initiatives,
 research or reports, talks, podcasts, articles or posts BY the prospect, and concrete descriptions of what the company does.
 Skip navigation text, cookie banners, generic slogans and contact details.
+People share names: if a source seems to be about someone else with the prospect's name (a different employer, field or
+country), do not pick from it.
 For each pick: about = "person" only if the sentence or its source is explicitly by/about the prospect; claim = a short
 restatement of ONLY what that sentence says (no outside knowledge, no embellishment).
 If nothing is useful, return an empty list."""
@@ -113,10 +126,27 @@ def evidence_in_source(evidence: str, source_text: str) -> bool:
 
 
 def _mentions_person(lead: Lead, text: str) -> bool:
-    t = _norm(text)
-    last = _norm(lead.person.last_name)
-    first = _norm(lead.person.first_name)
-    return bool(last and len(last) >= 2 and last in t and first and first in t)
+    """First and last name as whole words, next to each other (a middle name or two may sit between)."""
+    t = " ".join(re.findall(r"[a-z0-9']+", _norm(text)))
+    first, last = _norm(lead.person.first_name), _norm(lead.person.last_name)
+    if len(first) < 2 or len(last) < 2:     # initials ("R Prakash", "Asha K K"): need the whole name
+        full = " ".join(re.findall(r"[a-z0-9']+", _norm(lead.person.display_name())))
+        return " " in full and f" {full} " in f" {t} "
+    f, l = re.escape(first), re.escape(last)
+    return bool(re.search(rf"\b{f}(?: \S+){{0,2}} {l}\b|\b{l} {f}\b", t))
+
+
+def _is_about(lead: Lead, url: str, text: str) -> bool:
+    """Is this source about the prospect, not a namesake? It must name them and their employer, sit on the
+    employer's own site, or be a LinkedIn post from the prospect's own profile."""
+    slug = linkedin_slug(lead.person.linkedin_url)
+    if slug and re.search(rf"linkedin\.com/posts/{re.escape(slug)}[_/?]", url.lower()):
+        return True
+    if not _mentions_person(lead, text):
+        return False
+    if lead.company.domain and registrable(url) == registrable(lead.company.domain):
+        return True
+    return mentions_employer(lead.company.name, lead.company.domain, text)
 
 
 class Researcher:
@@ -133,11 +163,11 @@ class Researcher:
         queries: list[str] = []
         seen: set[str] = set()
 
-        def add(url, title, text, origin):
+        def add(url, title, text, origin, published=""):
             if not url or url in seen or not text.strip():
                 return
             seen.add(url)
-            sources.append(Source(f"S{len(sources) + 1}", url, title[:200], text, origin))
+            sources.append(Source(f"S{len(sources) + 1}", url, title[:200], text, origin, published))
 
         domain = lead.company.domain
         if domain:
@@ -155,7 +185,7 @@ class Researcher:
         plan: list[tuple[str, str, bool]] = [
             (f'"{company}" launches OR announces OR expands', "signal", False),
             (f'"{name}" "{company}"', "person", False),
-            (f'"{name}" interview OR podcast OR article OR report', "person", False),
+            (f'"{name}" "{company}" interview OR podcast OR article OR report', "person", False),
         ]
         if self.search.s.keys.serper:
             plan.insert(0, (f'"{company}"', "news", True))
@@ -170,18 +200,17 @@ class Researcher:
                 if _non_hook(r.url):
                     continue
                 text = f"{r.title}. {r.snippet}" + (f" ({r.date})" if r.date else "")
-                if origin == "person" and not _mentions_person(lead, text):
+                if origin == "person" and not _is_about(lead, r.url, text):
                     continue
-                if origin in ("signal", "news") and not self._mentions_company(company, text):
+                if origin in ("signal", "news") and not mentions_employer(company, lead.company.domain, text):
                     continue
-                add(r.url, r.title, text, origin)
+                add(r.url, r.title, text, origin, r.date)
         return sources, queries
 
     @staticmethod
-    def _mentions_company(company: str, text: str) -> bool:
-        core = [t for t in norm_company(company).split() if len(t) >= 3 and t not in ("and", "the", "group")]
-        t = _norm(text)
-        return bool(core) and core[0] in t
+    def _keep(fact: Fact, today: date) -> bool:
+        """Old company news is not a hook. A person's own article or talk stays one at any age."""
+        return not (fact.about == "company" and fact.kind in NEWS_KINDS and is_stale(fact.date, today))
 
     # ── 2-3. extraction + verification ──────────────────────────────────────
     @staticmethod
@@ -217,6 +246,7 @@ class Researcher:
     def extract(self, lead: Lead, sources: list[Source]) -> tuple[list[Fact], str]:
         if not sources:
             return [], ""
+        today = utcnow().date()
         if self.llm.available:
             index: dict[str, tuple[str, Source]] = {}
             blocks = []
@@ -240,18 +270,27 @@ class Researcher:
                     evidence, src = index[sid]
                     ok = self._faithful(pick.claim, evidence)
                     about = pick.about
-                    if about == "person" and not _mentions_person(lead, src.title + " " + src.text):
+                    if about == "person" and not _is_about(lead, src.url, src.title + " " + src.text):
                         about = "company"  # never attribute to the person without a source naming them
-                    facts.append(Fact(id=f"F{len(facts) + 1}", claim=pick.claim if ok else evidence, about=about,
-                                      kind=pick.kind, source_url=src.url, evidence=evidence, date=pick.date,
-                                      verified=True))
+                    when = fact_date(src.date, src.url, src.title, evidence, today) or self._stated(pick.date, src, today)
+                    fact = Fact(id=f"F{len(facts) + 1}", claim=pick.claim if ok else evidence, about=about,
+                                kind=pick.kind, source_url=src.url, evidence=evidence, date=when, verified=True)
+                    if self._keep(fact, today):
+                        facts.append(fact)
                 return facts, self.llm.model("fast")
             except LLMError as e:
                 log.info("fact extraction via LLM failed (%s); using deterministic extractor", e.category)
         return self._heuristic_facts(lead, sources), "heuristic"
 
+    @staticmethod
+    def _stated(model_date: str, src: Source, today: date) -> str:
+        """A date the model reported counts only if the source text really contains that year."""
+        d = parse_date(model_date, today)
+        return d if d and d[:7] <= today.isoformat()[:7] and d[:4] in f"{src.title} {src.text}" else ""
+
     def _heuristic_facts(self, lead: Lead, sources: list[Source]) -> list[Fact]:
         facts: list[Fact] = []
+        today = utcnow().date()
         kind_rx = (("funding", r"\braise[sd]?\b|funding|series [a-e]|investment from"),
                    ("hiring", r"\bhiring\b|\bjoins?\b|appoint"),
                    ("launch", r"launch|unveil|introduc"),
@@ -266,13 +305,17 @@ class Researcher:
                 if not (40 <= len(sent) <= 320):
                     continue
                 about = "person" if s.origin == "person" and _mentions_person(lead, sent) else "company"
-                if about == "company" and not self._mentions_company(lead.company.name, sent) and s.origin != "site":
+                if (about == "company" and s.origin != "site"
+                        and not mentions_employer(lead.company.name, lead.company.domain, sent)):
                     continue
                 kind = next((k for k, rx in kind_rx if re.search(rx, sent, re.I)), "")
                 if not kind:
                     kind = "business" if s.origin == "site" else ("role" if about == "person" else "news")
-                facts.append(Fact(id=f"F{len(facts) + 1}", claim=sent, about=about, kind=kind, source_url=s.url,
-                                  evidence=sent, verified=True))
+                fact = Fact(id=f"F{len(facts) + 1}", claim=sent, about=about, kind=kind, source_url=s.url,
+                            evidence=sent, date=fact_date(s.date, s.url, s.title, sent, today), verified=True)
+                if not self._keep(fact, today):
+                    continue
+                facts.append(fact)
                 break  # one fact per source keeps the dossier focused
             if len(facts) >= 8:
                 break
@@ -286,27 +329,30 @@ class Researcher:
                         ("talk", "article", "podcast", "post", "initiative", "launch", "news", "expansion", "hiring")]
         if person_hooks:
             return "high", f"person-level hook found ({person_hooks[0].kind}: {person_hooks[0].id})"
-        signals = [f for f in v if f.about == "company" and f.kind in
-                   ("news", "funding", "hiring", "launch", "expansion", "initiative")]
+        signals = [f for f in v if f.about == "company" and f.kind in NEWS_KINDS]
+        recent = [f for f in signals if is_recent(f.date, utcnow())]
+        if recent:
+            return "medium", f"recent company news ({recent[0].kind}: {recent[0].id}, {recent[0].date}); no person-specific hook"
         if signals:
-            return "medium", f"company-level signal ({signals[0].kind}: {signals[0].id}); no person-specific hook"
+            return "low", f"company news is undated or old ({signals[0].kind}: {signals[0].id}); no person-specific hook"
         return "low", "no specific public hook found — fall back to a role/company-level angle"
 
     def synthesize(self, lead: Lead, facts: list[Fact]) -> tuple[str, str, list[OutreachAngle]]:
         verified = [f for f in facts if f.verified]
-        proof_keys = ", ".join(p.key for p in SENDER.proof_points)
+        proofs = fitted_proofs(lead)
+        proof_keys = ", ".join(p.key for p in proofs)
         if self.llm.available:
             fact_txt = "\n".join(f"{f.id} [{f.about}/{f.kind}] {f.claim} (source: {f.source_url})" for f in verified) or "(none)"
             prompt = (f"PROSPECT: {lead.person.display_name()}, {lead.person.title} at {lead.company.name} "
                       f"({lead.person.location or 'location unknown'})\nCompany industry: {lead.company.industry or 'unknown'}\n\n"
-                      f"VERIFIED FACTS:\n{fact_txt}\n\nSENDER ASK: {MODE_GOALS[self.mode]['goal']}\n"
+                      f"VERIFIED FACTS:\n{fact_txt}\n\nSENDER ASK: {outreach_goal(lead, self.mode)}\n"
                       f"SENDER PROOF POINTS (key: text):\n" +
-                      "\n".join(f"- {p.key}: {p.text}" for p in SENDER.proof_points) +
+                      "\n".join(f"- {p.key}: {p.text}" for p in proofs) +
                       f"\n\nValid proof_point keys: {proof_keys}")
             try:
                 out = self.llm.structured("fast", SYNTH_SYSTEM, prompt, _Synthesis, max_tokens=2000)
                 valid_ids = {f.id for f in verified}
-                keys = {p.key for p in SENDER.proof_points}
+                keys = {p.key for p in proofs}
                 angles = [OutreachAngle(angle=a.angle, fact_ids=[i for i in a.fact_ids if i in valid_ids],
                                         proof_point=a.proof_point if a.proof_point in keys else "")
                           for a in out.angles[:2]]

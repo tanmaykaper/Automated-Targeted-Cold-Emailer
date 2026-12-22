@@ -24,10 +24,21 @@ def test_startups_rank_below_tier1_above_research():
     def lead(name, vertical, desc=""):
         return Lead(id="x", vertical=vertical, person=Person(full_name="A B"), company=Company(name=name, description=desc))
     tier1 = _company(lead("McKinsey & Company", "CONSULTING")).points
-    startup = _company(lead("Mosaic Wellness", "STARTUP_BRANDS")).points
+    startup = _company(lead("Mosaic Wellness", "STARTUP_BRANDS", "D2C brand in beauty and wellness")).points
     research = _company(lead("Centre for Policy", "RESEARCH_ECON", "think tank")).points
     assert tier1 > startup > research
-    assert company_type(lead("Mosaic Wellness", "STARTUP_BRANDS")) == "startup"
+    assert company_type(lead("Mosaic Wellness", "STARTUP_BRANDS", "a D2C startup")) == "startup"
+
+
+def test_search_query_alone_earns_little_company_fit():
+    """A Texas restaurant VP scored 88 because the query that found them named the vertical."""
+    from outreach.scoring import _company
+    def lead(desc):
+        return Lead(id="x", vertical="STARTUP_FOOD", person=Person(full_name="A B", title="Vice President"),
+                    company=Company(name="Adwen", description=desc))
+    assert _company(lead("")).points == 9                       # 5 unconfirmed + 4 corporate
+    assert _company(lead("a packaged food and snacks maker")).points == 19
+    assert _company(lead(""), before_research=True).points == 19  # not yet researched: keep the benefit of the doubt
 
 
 def test_rotation_includes_non_tech_startups_india_and_abroad():

@@ -71,13 +71,19 @@ class Person(_Model):
         return self.full_name or f"{self.first_name} {self.last_name}".strip()
 
     def greeting_name(self) -> str:
-        """First name for 'Hi …,' — skips honorifics/prefixes ('Baby Khushboo Sahu' → 'Khushboo')."""
+        """First name for 'Hi …,' — skips honorifics and initials ('Baby Meena Rao' → 'Meena',
+        'R Prakash' → 'Prakash') and fixes case ('VIKRAM' → 'Vikram', 'nisha' → 'Nisha')."""
         toks = [t for t in (self.full_name or f"{self.first_name} {self.last_name}").split() if t]
+
+        def usable(t: str) -> bool:
+            bare = t.replace(".", "")
+            return len(bare) >= 2 and bare.lower() not in HONORIFICS
+
         first = self.first_name or (toks[0] if toks else "")
-        if first.lower().rstrip(".") in HONORIFICS:
-            rest = [t for t in toks if t.lower().rstrip(".") not in HONORIFICS]
-            if rest:
-                return rest[0]
+        if not usable(first):
+            first = next((t for t in toks if usable(t)), first)
+        if first.islower() or (first.isupper() and len(first) > 2):
+            first = "-".join(p.capitalize() for p in first.split("-"))
         return first
 
 

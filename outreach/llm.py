@@ -10,7 +10,7 @@ retries, overloaded or failing, the call moves to the next model in the chain, a
 skipped for the rest of the run.
 
   fast:   claude-haiku-5-5 → groq gpt-oss-20b → gemini-3.1-flash-lite → gemini-flash-lite-latest → gemini-3.5-flash-lite
-  writer: claude-opus-5-5 → gemini-3.6-flash → gemini-3.5-flash → gemini-3-flash-preview → gemini-3.7-flash
+  writer: claude-opus-5-6 → gemini-3.6-flash → gemini-3.5-flash → gemini-3-flash-preview → gemini-3.7-flash
           → groq gpt-oss-120b
 
 LLM_PROVIDER restricts both chains to one provider; LLM_FAST_MODEL / LLM_WRITER_MODEL put a model first.
@@ -36,10 +36,12 @@ T = TypeVar("T", bound=BaseModel)
 CHAINS: dict[str, list[tuple[str, str]]] = {
     "fast": [("anthropic", "claude-haiku-5-5"), ("groq", "openai/gpt-oss-20b"), ("gemini", "gemini-3.1-flash-lite"),
              ("gemini", "gemini-flash-lite-latest"), ("gemini", "gemini-3.5-flash-lite")],
-    "writer": [("anthropic", "claude-opus-5-5"), ("gemini", "gemini-3.6-flash"), ("gemini", "gemini-3.5-flash"),
+    "writer": [("anthropic", "claude-opus-5-6"), ("gemini", "gemini-3.6-flash"), ("gemini", "gemini-3.5-flash"),
                ("gemini", "gemini-3-flash-preview"), ("gemini", "gemini-3.7-flash"), ("groq", "openai/gpt-oss-120b")],
 }
-NEXT_MODEL_ON = {"quota", "rate_limit", "circuit_open", "server_error", "timeout", "network", "auth", "parse",
+# Claude 5 models always think, and thinking counts toward max_tokens: a limit sized for the answer alone cuts it off.
+ANTHROPIC_MIN_TOKENS = {"fast": 8000, "writer": 16000}
+NEXT_MODEL_ON = {"client_error", "quota", "rate_limit", "circuit_open", "server_error", "timeout", "network", "auth", "parse",
                  "truncated", "refusal", "unavailable"}
 
 
@@ -138,7 +140,7 @@ class LLM:
                 last = e
                 if e.category not in NEXT_MODEL_ON:
                     raise
-                if e.category not in ("parse", "truncated", "refusal"):
+                if e.category not in ("parse", "truncated", "refusal", "client_error"):
                     # quota / auth / overloaded (5xx) / timeouts: skip this model for the rest of the run
                     self.exhausted[f"{provider}:{model}#{ki}"] = e.category
                 log.warning("%s/%s failed (%s); trying next model in the %s chain", provider, model, e.category, tier)
@@ -166,7 +168,7 @@ class LLM:
 
     def _anthropic_structured(self, model, tier, system, prompt, schema, max_tokens, effort):
         import anthropic
-        kwargs = dict(model=model, max_tokens=max_tokens, system=system,
+        kwargs = dict(model=model, max_tokens=max(max_tokens, ANTHROPIC_MIN_TOKENS[tier]), system=system,
                       messages=[{"role": "user", "content": prompt}], output_format=schema,
                       output_config={"effort": "low" if tier == "fast" else effort})
         try:
@@ -183,7 +185,12 @@ class LLM:
         except anthropic.RateLimitError as e:
             raise LLMError("rate_limit", str(e)[:200])
         except anthropic.BadRequestError as e:
-            raise LLMError("client_error", str(e)[:300])
+            # Out of credit, or an account setting the model needs (data retention): no lead's fault, so
+            # drop to the next model for the whole run instead of failing lead after lead.
+            account = re.search(r"credit balance|billing|retention|workspace", str(e), re.I)
+            raise LLMError("quota" if account else "client_error", str(e)[:300])
+        except ValidationError as e:    # the SDK parses the reply itself; a cut-off one is not valid JSON
+            raise LLMError("parse", str(e)[:300])
         except anthropic.APIStatusError as e:
             raise LLMError("server_error" if e.status_code >= 500 else "client_error", str(e)[:200])
         except anthropic.APIConnectionError as e:
